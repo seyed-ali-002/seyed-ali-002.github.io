@@ -189,4 +189,65 @@ Python Backend Developer
 
 ---
 
-Generated with AI :)
+Maintained and developed by Seyed Ali Alhosseini.
+
+
+
+## 🚀 Backend Skills | مهارت‌های بک‌اند
+
+### English
+
+- Python Backend Development
+- Django & Django REST Framework
+- FastAPI
+- REST API Design
+- PostgreSQL / MySQL / SQLite
+- Redis
+- Docker
+- Linux
+- Git & GitHub
+- CI/CD
+- Telegram Bot Development
+- Backend Testing
+- VPS Deployment
+
+### فارسی
+
+- توسعه بک‌اند با پایتون
+- Django و Django REST Framework
+- FastAPI
+- طراحی REST API
+- PostgreSQL، MySQL و SQLite
+- Redis
+- Docker
+- Linux
+- Git و GitHub
+- CI/CD
+- توسعه ربات تلگرام
+- تست‌نویسی بک‌اند
+- دیپلوی روی سرور
+
+## 📌 Featured Projects | پروژه‌های شاخص
+
+- Vidachain Telegram Bot - Python, PostgreSQL, Docker, Redis
+- Alhoseini.com - Django Web Application
+- Gholinejad Academy - Django + Payment Gateway
+- Library Management System - Django
+
+
+
+---
+
+## 🚀 Featured Backend Project | پروژه شاخص بک‌اند
+
+### Vidachain Telegram Bot
+
+### English
+
+A Telegram subscription management bot built with Python. The project includes user management, subscription plans, payment workflow, PostgreSQL database integration, Redis-based services, Docker deployment and backend architecture.
+
+### فارسی
+
+یک ربات تلگرامی مدیریت اشتراک که با پایتون توسعه داده شده است. این پروژه شامل مدیریت کاربران، پلن‌های اشتراک، فرآیند پرداخت، اتصال به PostgreSQL، سرویس‌های مبتنی بر Redis، استقرار با Docker و معماری بک‌اند می‌باشد.
+
+**Stack:** Python · Telegram Bot API · PostgreSQL · Redis · Docker · Linux
