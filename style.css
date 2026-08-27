@@ -661,7 +661,7 @@ body.rtl {
    ============================================================ */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 28px;
 }
 
@@ -934,6 +934,7 @@ body.rtl {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense;
   gap: 24px;
 }
 
@@ -957,6 +958,47 @@ body.rtl {
   grid-column: span 2;
   border-color: var(--accent-dim);
 }
+.project-meta {
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.project-badge {
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  padding: 3px 11px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.badge-internship {
+  background: rgba(59, 158, 255, .13);
+  color: #3b9eff;
+  border: 1px solid rgba(59, 158, 255, .4);
+}
+
+.badge-freelance {
+  background: rgba(0, 212, 255, .13);
+  color: #00d4ff;
+  border: 1px solid rgba(0, 212, 255, .4);
+}
+
+.badge-university {
+  background: rgba(167, 139, 250, .13);
+  color: #a78bfa;
+  border: 1px solid rgba(167, 139, 250, .4);
+}
+
+.badge-personal {
+  background: rgba(34, 214, 106, .13);
+  color: #22d66a;
+  border: 1px solid rgba(34, 214, 106, .4);
+}
+
+
 
 .project-glow {
   position: absolute;
