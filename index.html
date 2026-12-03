@@ -3,84 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Seyed Ali Alhosseini - Junior Python Backend Developer. Interactive Persian House Scrollytelling Portfolio." />
-  <title>سید علی الحسینی | Seyed Ali Alhosseini — Backend Developer</title>
+  <meta name="description" content="Seyed Ali Alhosseini — Interactive 3D Persepolis & Persian Architecture Portfolio." />
+  <title>سید علی الحسینی | Persepolis 3D Portfolio</title>
   <link rel="shortcut icon" href="assets/profile.png" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="rtl" data-chapter="hashti">
-  <!-- Custom Persian & Ancient Iranian SVG Icon Sprite (works on both file:// and GitHub Pages) -->
+<body class="rtl">
+  <!-- Inline Persian & Ancient Iranian SVG Sprite -->
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
     <defs>
-      <!-- 1. Shamsa (شمسه ایرانی) -->
       <symbol id="icon-shamsa" viewBox="0 0 64 64">
-        <path d="M32 4L38 18L52 12L44 26L60 32L44 38L52 52L38 46L32 60L26 46L12 52L20 38L4 32L20 26L12 12L26 18Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M32 4L38 18L52 12L44 26L60 32L44 38L52 52L38 46L32 60L26 46L12 52L20 38L4 32L20 26L12 12L26 18Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <circle cx="32" cy="32" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
       </symbol>
-
-      <!-- 2. Boteh-Jegheh (بته‌جقه) -->
-      <symbol id="icon-boteh" viewBox="0 0 64 64">
-        <path d="M35 8C25 8 16 17 15 30C14 44 22 55 34 56C44 57 51 49 51 39C51 30 45 24 38 22C33 21 31 17 34 14C37 11 41 13 42 16C44 11 40 8 35 8Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M31 24C25 27 22 33 23 40C24 46 29 50 35 49C40 48 43 44 43 39C43 34 39 31 35 31C32 31 30 33 30 36C30 39 32 41 35 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        <circle cx="33" cy="37" r="2" fill="currentColor"/>
+      <symbol id="icon-wing" viewBox="0 0 64 64">
+        <path d="M6 26H26M9 31H26M14 36H27M58 26H38M55 31H38M50 36H37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="32" cy="31" r="7" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
+        <path d="M27 38L23 48L32 45L41 48L37 38" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M24 22C27 18 37 18 40 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       </symbol>
-
-      <!-- 3. Azadi Tower (برج آزادی) -->
-      <symbol id="icon-azadi" viewBox="0 0 64 64">
-        <path d="M8 54L22 26V12H42V26L56 54H44L39 40C37 33 34 30 32 30C30 30 27 33 25 40L20 54H8Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M26 12V24M32 12V22M38 12V24M16 46L24 32M48 46L40 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="6" y1="54" x2="58" y2="54" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      </symbol>
-
-      <!-- 4. Milad Tower (برج میلاد) -->
-      <symbol id="icon-milad" viewBox="0 0 64 64">
-        <line x1="32" y1="5" x2="32" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M24 21L32 15L40 21L37 29H27L24 21Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M29 29L27 50H37L35 29" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M21 56L25 50H39L43 56H21Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <line x1="25" y1="23" x2="39" y2="23" stroke="currentColor" stroke-width="1.4"/>
-      </symbol>
-
-      <!-- 5. Persepolis Column & Winged Motif (تخت جمشید / هخامنشی) -->
-      <symbol id="icon-persepolis" viewBox="0 0 64 64">
-        <path d="M12 18C18 14 25 14 32 18C39 14 46 14 52 18L47 26H17L12 18Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <symbol id="icon-column" viewBox="0 0 64 64">
+        <path d="M12 18C18 14 25 14 32 18C39 14 46 14 52 18L47 26H17L12 18Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <rect x="24" y="26" width="16" height="24" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/>
         <line x1="28" y1="26" x2="28" y2="50" stroke="currentColor" stroke-width="1.4"/>
         <line x1="32" y1="26" x2="32" y2="50" stroke="currentColor" stroke-width="1.4"/>
         <line x1="36" y1="26" x2="36" y2="50" stroke="currentColor" stroke-width="1.4"/>
         <path d="M16 56L20 50H44L48 56H16Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
       </symbol>
-
-      <!-- 6. Ancient Winged Sun / Faravahar-inspired (نماد باستانی ایران) -->
-      <symbol id="icon-ancient-wing" viewBox="0 0 64 64">
-        <path d="M6 26H26M9 31H26M14 36H27M58 26H38M55 31H38M50 36H37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="32" cy="31" r="7" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
-        <path d="M27 38L23 48L32 45L41 48L37 38" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M24 22C27 18 37 18 40 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <symbol id="icon-boteh" viewBox="0 0 64 64">
+        <path d="M35 8C25 8 16 17 15 30C14 44 22 55 34 56C44 57 51 49 51 39C51 30 45 24 38 22C33 21 31 17 34 14C37 11 41 13 42 16C44 11 40 8 35 8Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="33" cy="37" r="2.4" fill="currentColor"/>
       </symbol>
-
-      <!-- 7. Si-o-se-pol Bridge (سی‌وسه‌پل) -->
-      <symbol id="icon-siosepol" viewBox="0 0 64 64">
-        <path d="M6 26H58V46H51V39C51 36 47 36 47 39V46H38V39C38 36 34 36 34 39V46H25V39C25 36 21 36 21 39V46H13V39C13 36 9 36 9 39V46H6V26Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M10 31H15M21 31H26M32 31H37M43 31H48M53 31H56" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M6 52C12 49 18 55 24 52C30 49 36 55 42 52C48 49 54 55 58 52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      </symbol>
-
-      <!-- 8. Orosi Stained Glass Arch (پنجره اُرُسی) -->
       <symbol id="icon-orosi" viewBox="0 0 64 64">
         <path d="M12 56V28C12 16 22 10 32 6C42 10 52 16 52 28V56H12Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <line x1="32" y1="6" x2="32" y2="56" stroke="currentColor" stroke-width="1.6"/>
         <line x1="12" y1="32" x2="52" y2="32" stroke="currentColor" stroke-width="1.6"/>
         <path d="M22 32L32 22L42 32L32 42Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6"/>
-        <rect x="17" y="42" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <rect x="37" y="42" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
       </symbol>
-
-      <!-- 9. Badgir / Windcatcher (بادگیر یزد) -->
       <symbol id="icon-badgir" viewBox="0 0 64 64">
         <path d="M16 14H48V38H16V14Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
         <path d="M12 14L16 10H48L52 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -88,721 +51,322 @@
         <line x1="32" y1="14" x2="32" y2="38" stroke="currentColor" stroke-width="1.6"/>
         <line x1="41" y1="14" x2="41" y2="38" stroke="currentColor" stroke-width="1.6"/>
         <path d="M10 54V42C10 39 13 38 16 38H48C51 38 54 39 54 42V54H10Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/>
-        <path d="M26 54V46C26 43 29 41 32 41C35 41 38 43 38 46V54" fill="none" stroke="currentColor" stroke-width="1.8"/>
-      </symbol>
-
-      <!-- 10. Persian Koozeh / Pottery (کوزه و سفال ایرانی) -->
-      <symbol id="icon-koozeh" viewBox="0 0 64 64">
-        <path d="M25 10H39L37 18C44 22 48 30 46 40C44 48 39 54 32 54C25 54 20 48 18 40C16 30 20 22 27 18L25 10Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M22 22C15 22 14 31 19 35M42 22C49 22 50 31 45 35" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M19 34H45M20 41H44" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
-      </symbol>
-
-      <!-- 11. Ziggurat of Chogha Zanbil (زیگورات چغازنبیل) -->
-      <symbol id="icon-ziggurat" viewBox="0 0 64 64">
-        <rect x="8" y="44" width="48" height="10" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
-        <rect x="14" y="34" width="36" height="10" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
-        <rect x="20" y="24" width="24" height="10" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
-        <rect x="26" y="15" width="12" height="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
-        <path d="M29 54V38H35V54" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      </symbol>
-
-      <!-- 12. Hafezieh Dome (حافظیه) -->
-      <symbol id="icon-hafez" viewBox="0 0 64 64">
-        <path d="M16 26C16 17 24 11 32 10C40 11 48 17 48 26H16Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <line x1="20" y1="26" x2="20" y2="48" stroke="currentColor" stroke-width="2"/>
-        <line x1="28" y1="26" x2="28" y2="48" stroke="currentColor" stroke-width="1.8"/>
-        <line x1="36" y1="26" x2="36" y2="48" stroke="currentColor" stroke-width="1.8"/>
-        <line x1="44" y1="26" x2="44" y2="48" stroke="currentColor" stroke-width="2"/>
-        <path d="M10 54L14 48H50L54 54H10Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
-      </symbol>
-
-      <!-- 13. Persian Courtyard House (خانه ایرانی) -->
-      <symbol id="icon-house" viewBox="0 0 64 64">
-        <path d="M10 52V20H54V52H10Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/>
-        <path d="M22 52V33C22 27 27 23 32 21C37 23 42 27 42 33V52" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
-        <rect x="14" y="28" width="5" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <rect x="45" y="28" width="5" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M24 56H40" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
       </symbol>
     </defs>
   </svg>
 
-  <!-- Continuous Atmospheric Scrollytelling Backdrop -->
-  <div class="ambient-scene" aria-hidden="true">
-    <div class="carpet-bg" id="carpetBg"></div>
-    <div class="lighting-veil" id="lightingVeil"></div>
-    <div class="girih-overlay"></div>
-    <div class="starfield" id="starfield"></div>
-  </div>
-
-  <!-- Margin-Safe Floating Custom Persian & Ancient Icons -->
-  <div class="floating-motifs" id="floatingMotifs" aria-hidden="true">
-    <div class="motif-float" data-speed="0.06" style="top: 12%; inset-inline-start: 2.2%;">
-      <svg><use href="#icon-ancient-wing"/></svg>
-    </div>
-    <div class="motif-float" data-speed="-0.05" style="top: 24%; inset-inline-end: 2.2%;">
-      <svg><use href="#icon-azadi"/></svg>
-    </div>
-    <div class="motif-float" data-speed="0.08" style="top: 40%; inset-inline-start: 1.8%;">
-      <svg><use href="#icon-boteh"/></svg>
-    </div>
-    <div class="motif-float" data-speed="-0.07" style="top: 52%; inset-inline-end: 2%;">
-      <svg><use href="#icon-persepolis"/></svg>
-    </div>
-    <div class="motif-float" data-speed="0.05" style="top: 66%; inset-inline-start: 2.4%;">
-      <svg><use href="#icon-koozeh"/></svg>
-    </div>
-    <div class="motif-float" data-speed="-0.06" style="top: 78%; inset-inline-end: 2.2%;">
-      <svg><use href="#icon-siosepol"/></svg>
-    </div>
-    <div class="motif-float" data-speed="0.07" style="top: 89%; inset-inline-start: 2.2%;">
-      <svg><use href="#icon-ziggurat"/></svg>
-    </div>
-    <div class="motif-float" data-speed="-0.05" style="top: 93%; inset-inline-end: 2.4%;">
-      <svg><use href="#icon-milad"/></svg>
+  <!-- Cinematic Entrance Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="false">
+    <div class="preloader-inner">
+      <svg class="preloader-shamsa" aria-hidden="true"><use href="#icon-shamsa"/></svg>
+      <p class="preloader-kicker" data-en="PERSEPOLIS DIGITAL EXHIBITION" data-fa="بازآفرینی دیجیتال تخت جمشید و معماری ایرانی">بازآفرینی دیجیتال تخت جمشید و معماری ایرانی</p>
+      <h2 class="preloader-title" data-en="Seyed Ali Alhosseini" data-fa="سید علی الحسینی">سید علی الحسینی</h2>
+      <div class="preloader-bar"><span id="preloaderFill"></span></div>
     </div>
   </div>
 
-  <!-- Interactive Persian House Journey Progress Rail -->
-  <aside class="journey-rail" aria-label="مسیر خانه ایرانی">
-    <div class="journey-track"><span class="journey-fill" id="journeyFill"></span></div>
-    <a href="#home" class="journey-stop active" data-target="home">
-      <span class="stop-icon"><svg><use href="#icon-house"/></svg></span>
-      <span class="stop-label" data-en="Hashti" data-fa="سردر و هشتی">سردر و هشتی</span>
-    </a>
-    <a href="#about" class="journey-stop" data-target="about">
-      <span class="stop-icon"><svg><use href="#icon-shamsa"/></svg></span>
-      <span class="stop-label" data-en="Courtyard" data-fa="حیاط و حوض">حیاط و حوض</span>
-    </a>
-    <a href="#skills" class="journey-stop" data-target="skills">
-      <span class="stop-icon"><svg><use href="#icon-orosi"/></svg></span>
-      <span class="stop-label" data-en="Orosi Hall" data-fa="تالار اُرُسی">تالار اُرُسی</span>
-    </a>
-    <a href="#experience" class="journey-stop" data-target="experience">
-      <span class="stop-icon"><svg><use href="#icon-persepolis"/></svg></span>
-      <span class="stop-label" data-en="Arcade" data-fa="دالان زمان">دالان زمان</span>
-    </a>
-    <a href="#projects" class="journey-stop" data-target="projects">
-      <span class="stop-icon"><svg><use href="#icon-hafez"/></svg></span>
-      <span class="stop-label" data-en="Shahneshin" data-fa="شاه‌نشین">شاه‌نشین</span>
-    </a>
-    <a href="#contact" class="journey-stop" data-target="contact">
-      <span class="stop-icon"><svg><use href="#icon-badgir"/></svg></span>
-      <span class="stop-label" data-en="Rooftop" data-fa="بام و بادگیر">بام و بادگیر</span>
-    </a>
-  </aside>
+  <!-- Full-Viewport Interactive 3D WebGL Canvas -->
+  <canvas id="sceneCanvas" aria-label="نمای سه‌بعدی تعاملی تخت جمشید و معماری ایرانی"></canvas>
+  <div class="scene-vignette" aria-hidden="true"></div>
 
-  <!-- Navbar -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a class="logo" href="#home" aria-label="Seyed Ali Home">
-        <svg class="logo-shamsa" aria-hidden="true"><use href="#icon-shamsa"/></svg>
-        <span>سیدعلی<b>.</b>dev</span>
-      </a>
+  <!-- Projected 3D Interactive Hotspots Layer (Getty Persepolis style) -->
+  <div class="hotspots-layer" id="hotspotsLayer" aria-label="نقاط تعاملی در صحنه سه‌بعدی"></div>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" data-en="Hashti" data-fa="ورودی">ورودی</a></li>
-        <li><a href="#about" data-en="Courtyard" data-fa="درباره">درباره</a></li>
-        <li><a href="#skills" data-en="Orosi" data-fa="مهارت‌ها">مهارت‌ها</a></li>
-        <li><a href="#experience" data-en="Journey" data-fa="تجربه">تجربه</a></li>
-        <li><a href="#projects" data-en="Works" data-fa="پروژه‌ها">پروژه‌ها</a></li>
-        <li><a href="#contact" data-en="Contact" data-fa="تماس">تماس</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <div class="chapter-pill" id="chapterPill" aria-live="polite">
-          <span class="chapter-dot"></span>
-          <span id="chapterName" data-en="01 · Hashti Portal" data-fa="۰۱ · سردر و هشتی">۰۱ · سردر و هشتی</span>
+  <!-- Minimal Museum-Grade Top HUD -->
+  <header class="hud-top" id="hudTop">
+    <div class="hud-brand">
+      <button class="brand-btn" id="brandHome" type="button" aria-label="بازگشت به دروازه ملل">
+        <svg class="brand-shamsa" aria-hidden="true"><use href="#icon-shamsa"/></svg>
+        <div class="brand-text">
+          <span class="brand-name">سیدعلی<b>.</b>dev</span>
+          <span class="brand-sub" data-en="Persepolis Portfolio" data-fa="سرای دیجیتال پارسه">سرای دیجیتال پارسه</span>
         </div>
-        <button class="theme-btn" id="themeToggle" type="button" title="تغییر تم رنگی">
-          <span class="theme-swatch" aria-hidden="true"></span>
-          <span id="themeLabel">لاجوردی</span>
-        </button>
-        <button class="lang-btn" id="langToggle" type="button" aria-label="Toggle Language">
-          <span id="langLabel">EN</span>
-        </button>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      </button>
     </div>
-  </nav>
 
-  <main>
-    <!-- ============================================================
-         CHAPTER 01: HASHTI & PORTAL (سردر و هشتی خانه ایرانی) — HERO
-         ============================================================ -->
-    <section id="home" class="house-chapter chapter-hashti" data-chapter-id="hashti" data-title-fa="۰۱ · سردر و هشتی" data-title-en="01 · Hashti Portal">
-      <div class="hashti-stage" id="hashtiStage">
-        <!-- Real Tabatabaei House Backdrop with subtle scroll zoom -->
-        <div class="hashti-photo-layer" id="hashtiPhoto" aria-hidden="true"></div>
+    <div class="hud-station-indicator" aria-live="polite">
+      <span class="station-code" id="hudStationCode">۰۱ / ۰۶</span>
+      <span class="station-sep">·</span>
+      <span class="station-name" id="hudStationName" data-en="Gate of All Nations" data-fa="دروازه ملل">دروازه ملل</span>
+    </div>
 
-        <!-- Architectural Wooden Portal Doors that part subtly on scroll -->
-        <div class="portal-doors" id="portalDoors" aria-hidden="true">
-          <div class="portal-door portal-door-right">
-            <span class="door-knocker"></span>
-          </div>
-          <div class="portal-door portal-door-left">
-            <span class="door-knocker"></span>
-          </div>
+    <div class="hud-controls">
+      <button class="hud-btn" id="toggleViewBtn" type="button" title="نمایش تمام‌صفحه سه‌بعدی">
+        <span id="toggleViewLabel" data-en="Explore 3D" data-fa="تماشای آزاد">تماشای آزاد</span>
+      </button>
+      <button class="hud-btn" id="tourBtn" type="button" title="تور خودکار در تخت جمشید">
+        <span class="tour-dot" id="tourDot"></span>
+        <span id="tourLabel" data-en="Auto Tour" data-fa="تور خودکار">تور خودکار</span>
+      </button>
+      <button class="hud-btn" id="themeToggle" type="button" title="تغییر پالت رنگی ایرانی">
+        <span class="theme-swatch" aria-hidden="true"></span>
+        <span id="themeLabel">لاجوردی</span>
+      </button>
+      <button class="hud-btn" id="langToggle" type="button" aria-label="Toggle Language">
+        <span id="langLabel">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Exhibition Narrative Stage (switches smoothly per station) -->
+  <main class="exhibition-stage" id="exhibitionStage">
+    <!-- STATION 0: Gate of All Nations — Hero -->
+    <section class="station-panel active" data-station="0" aria-label="دروازه ملل">
+      <div class="panel-eyebrow">
+        <svg aria-hidden="true"><use href="#icon-wing"/></svg>
+        <span data-en="STATION 01 · GATE OF ALL NATIONS" data-fa="ایستگاه ۰۱ · دروازه ملل">ایستگاه ۰۱ · دروازه ملل</span>
+      </div>
+      <div class="hero-profile-row">
+        <div class="arch-avatar">
+          <img src="assets/profile.png" alt="Seyed Ali Alhosseini" />
         </div>
-
-        <div class="hero-card">
-          <div class="hero-arch-crown" aria-hidden="true">
-            <svg><use href="#icon-ancient-wing"/></svg>
-            <span data-en="PERSIAN ARCHITECTURAL PORTFOLIO" data-fa="سرای دیجیتال · معماری و کدنویسی">سرای دیجیتال · معماری و کدنویسی</span>
-          </div>
-
-          <div class="hero-grid">
-            <div class="hero-content">
-              <p class="hero-greeting reveal" data-en="Peace be upon you, welcome to my digital house" data-fa="سلام علیکم، به سرای دیجیتال من خوش آمدید">سلام علیکم، به سرای دیجیتال من خوش آمدید</p>
-              <h1 class="hero-name reveal reveal-delay-1" data-en="Seyed Ali Alhosseini" data-fa="سید علی الحسینی">سید علی الحسینی</h1>
-              <div class="hero-role reveal reveal-delay-2">
-                <span data-en="Junior Python Backend Developer" data-fa="توسعه‌دهنده بک‌اند پایتون">توسعه‌دهنده بک‌اند پایتون</span>
-                <span class="cursor-blink" aria-hidden="true">|</span>
-              </div>
-              <p class="hero-desc reveal reveal-delay-3"
-                data-en="Like traditional Persian architecture built to endure centuries, I engineer clean, scalable backend systems with Django, FastAPI, PostgreSQL and Docker."
-                data-fa="همچون معماری ماندگار ایرانی که بر پایه هندسه و استحکام بنا شده، سیستم‌های بک‌اند تمیز و مقیاس‌پذیر را با Django، FastAPI، PostgreSQL و Docker می‌سازم.">
-                همچون معماری ماندگار ایرانی که بر پایه هندسه و استحکام بنا شده، سیستم‌های بک‌اند تمیز و مقیاس‌پذیر را با Django، FastAPI، PostgreSQL و Docker می‌سازم.
-              </p>
-
-              <div class="hero-cta reveal reveal-delay-4">
-                <a href="assets/cv.pdf" class="btn-primary" target="_blank" rel="noopener">
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span data-en="Download CV" data-fa="دانلود رزومه">دانلود رزومه</span>
-                </a>
-                <a href="#about" class="btn-ghost" data-en="Enter the Courtyard" data-fa="ورود به حیاط">ورود به حیاط</a>
-              </div>
-
-              <div class="hero-socials reveal reveal-delay-4">
-                <a href="https://github.com/seyed-ali-002" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                </a>
-                <a href="mailto:alialhosseini.2025@gmail.com" class="social-link" aria-label="Email">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 10.548l6.545-4.91C21.69 2.28 24 3.434 24 5.457z"/></svg>
-                </a>
-                <a href="https://t.me/seyed_ali_002" class="social-link" target="_blank" rel="noopener" aria-label="Telegram">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Pointed Arch Portrait -->
-            <div class="hero-avatar reveal reveal-delay-2">
-              <div class="persian-arch-frame">
-                <svg class="arch-ornament" viewBox="0 0 280 340" fill="none" aria-hidden="true">
-                  <path d="M140 8C190 48 264 90 264 168V324H16V168C16 90 90 48 140 8Z" stroke="currentColor" stroke-width="2" />
-                  <path d="M140 20C184 56 252 94 252 168V312H28V168C28 94 96 56 140 20Z" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.65" />
-                  <circle cx="140" cy="8" r="4" fill="currentColor" />
-                </svg>
-                <div class="avatar-photo">
-                  <img src="assets/profile.png" alt="Seyed Ali Alhosseini" />
-                </div>
-              </div>
-              <div class="status-badge">
-                <span class="status-dot"></span>
-                <span data-en="Available for opportunities" data-fa="آماده همکاری">آماده همکاری</span>
-              </div>
-            </div>
-          </div>
-
-          <a href="#about" class="scroll-cue" aria-label="Scroll down">
-            <span data-en="Scroll to walk through the house" data-fa="برای قدم زدن در خانه اسکرول کنید">برای قدم زدن در خانه اسکرول کنید</span>
-            <span class="scroll-mouse"></span>
-          </a>
+        <div>
+          <h1 class="panel-title" data-en="Seyed Ali Alhosseini" data-fa="سید علی الحسینی">سید علی الحسینی</h1>
+          <p class="panel-role" data-en="Junior Python Backend Developer" data-fa="توسعه‌دهنده بک‌اند پایتون">توسعه‌دهنده بک‌اند پایتون</p>
         </div>
+      </div>
+      <p class="panel-desc"
+        data-en="Welcome to a 3D reimagining of Persepolis & Persian architecture. Scroll or select any monument below to walk through my backend engineering work — crafted with Django, FastAPI, PostgreSQL and Docker."
+        data-fa="به بازآفرینی سه‌بعدی تخت جمشید و معماری ایرانی خوش آمدید. با اسکرول یا انتخاب ایستگاه‌های پایین، در تالارها قدم بزنید و پروژه‌ها و مهارت‌های بک‌اند من را در Django، FastAPI، PostgreSQL و Docker ببینید.">
+        به بازآفرینی سه‌بعدی تخت جمشید و معماری ایرانی خوش آمدید. با اسکرول یا انتخاب ایستگاه‌های پایین، در تالارها قدم بزنید و پروژه‌ها و مهارت‌های بک‌اند من را در Django، FastAPI، PostgreSQL و Docker ببینید.
+      </p>
+      <div class="panel-actions">
+        <button class="btn-primary" type="button" data-goto="1">
+          <span data-en="Begin the Journey" data-fa="شروع پیمایش در پارسه">شروع پیمایش در پارسه</span>
+        </button>
+        <a href="assets/cv.pdf" class="btn-ghost" target="_blank" rel="noopener">
+          <span data-en="Download CV" data-fa="دانلود رزومه">دانلود رزومه</span>
+        </a>
+      </div>
+      <div class="panel-socials">
+        <a href="https://github.com/seyed-ali-002" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <span>·</span>
+        <a href="https://t.me/seyed_ali_002" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a>
+        <span>·</span>
+        <a href="mailto:alialhosseini.2025@gmail.com" aria-label="Email">Email</a>
       </div>
     </section>
 
-    <!-- ============================================================
-         CHAPTER 02: CENTRAL COURTYARD & HOWZ (حیاط مرکزی و حوض فیروزه‌ای) — ABOUT
-         ============================================================ -->
-    <section id="about" class="house-chapter chapter-courtyard" data-chapter-id="courtyard" data-title-fa="۰۲ · حیاط مرکزی و حوض" data-title-en="02 · Central Courtyard">
-      <div class="section-inner">
-        <div class="chapter-header reveal">
-          <div class="chapter-badge">
-            <svg><use href="#icon-shamsa"/></svg>
-            <span data-en="Chapter 02 · Central Courtyard" data-fa="فصل ۰۲ · حیاط مرکزی و حوض فیروزه‌ای">فصل ۰۲ · حیاط مرکزی و حوض فیروزه‌ای</span>
-          </div>
-          <h2 class="section-title" data-en="About Me" data-fa="درباره من">درباره من</h2>
+    <!-- STATION 1: Apadana Terrace & Turquoise Courtyard — About Me -->
+    <section class="station-panel" data-station="1" aria-label="صفه آپادانا و حیاط فیروزه‌ای">
+      <div class="panel-eyebrow">
+        <svg aria-hidden="true"><use href="#icon-shamsa"/></svg>
+        <span data-en="STATION 02 · APADANA TERRACE & COURTYARD" data-fa="ایستگاه ۰۲ · صفه آپادانا و حوض فیروزه‌ای">ایستگاه ۰۲ · صفه آپادانا و حوض فیروزه‌ای</span>
+      </div>
+      <h2 class="panel-title" data-en="The Architect Behind the Code" data-fa="درباره معمار سیستم‌ها">درباره معمار سیستم‌ها</h2>
+      <p class="panel-desc"
+        data-en="I am a Junior Python Backend Developer focused on maintainable, scalable APIs, authentication systems, Telegram bots and reliable databases. I believe great engineering is quiet — structured like Persian geometry, built to endure."
+        data-fa="توسعه‌دهنده جونیور بک‌اند پایتون با تمرکز بر APIهای تمیز و مقیاس‌پذیر، سیستم‌های احراز هویت، ربات‌های تلگرام و پایگاه‌داده‌های مطمئن. معتقدم مهندسی خوب مثل هندسه ایرانی آرام، دقیق و ماندگار است.">
+        توسعه‌دهنده جونیور بک‌اند پایتون با تمرکز بر APIهای تمیز و مقیاس‌پذیر، سیستم‌های احراز هویت، ربات‌های تلگرام و پایگاه‌داده‌های مطمئن. معتقدم مهندسی خوب مثل هندسه ایرانی آرام، دقیق و ماندگار است.
+      </p>
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <strong>2+</strong>
+          <span data-en="Years Experience" data-fa="سال تجربه">سال تجربه</span>
         </div>
+        <div class="mini-stat">
+          <strong>8+</strong>
+          <span data-en="Delivered Projects" data-fa="پروژه انجام‌شده">پروژه انجام‌شده</span>
+        </div>
+        <div class="mini-stat">
+          <strong>UT</strong>
+          <span data-en="Computer Eng." data-fa="دانشگاه تهران">دانشگاه تهران</span>
+        </div>
+      </div>
+      <div class="info-list">
+        <div><span data-en="Location" data-fa="موقعیت">موقعیت</span><strong data-en="Qom, Iran" data-fa="قم، ایران">قم، ایران</strong></div>
+        <div><span data-en="Status" data-fa="وضعیت">وضعیت</span><strong class="status-open" data-en="Open to Work" data-fa="آماده همکاری">آماده همکاری</strong></div>
+      </div>
+    </section>
 
-        <!-- Interactive Turquoise Howz (Pool) Bar -->
-        <div class="courtyard-howz reveal" id="courtyardHowz">
-          <div class="howz-water">
-            <div class="howz-ripple" id="howzRipple"></div>
-            <div class="howz-photo-strip">
-              <img src="assets/materials/tabatabaei-house.jpg" alt="حیاط خانه طباطبایی کاشان" loading="lazy" />
-              <div class="howz-overlay-copy">
-                <span class="howz-kicker" data-en="KASHAN · TABATABAEI COURTYARD" data-fa="الهام از حیاط خانه طباطبایی کاشان">الهام از حیاط خانه طباطبایی کاشان</span>
-                <p data-en="Quiet engineering — clear structure, balanced symmetry, built to last." data-fa="مهندسی آرام؛ ساختاری شفاف، متقارن و ساخته شده برای ماندگاری.">مهندسی آرام؛ ساختاری شفاف، متقارن و ساخته شده برای ماندگاری.</p>
-              </div>
-            </div>
+    <!-- STATION 2: Apadana Columned Hall & Orosi — Tech Stack -->
+    <section class="station-panel" data-station="2" aria-label="تالار ستون‌دار آپادانا و ارسی">
+      <div class="panel-eyebrow">
+        <svg aria-hidden="true"><use href="#icon-orosi"/></svg>
+        <span data-en="STATION 03 · APADANA & OROSI LIGHT" data-fa="ایستگاه ۰۳ · تالار آپادانا و نور اُرُسی">ایستگاه ۰۳ · تالار آپادانا و نور اُرُسی</span>
+      </div>
+      <h2 class="panel-title" data-en="Tech Stack & Foundations" data-fa="ستون‌های فنی و تک‌استک">ستون‌های فنی و تک‌استک</h2>
+      <p class="panel-desc"
+        data-en="Like the 72 towering columns of Apadana supporting the royal hall, these core technologies hold up every backend service I build."
+        data-fa="همچون ستون‌های استوار تالار آپادانا، این ابزارها و فناوری‌ها شالوده سرویس‌های بک‌اند من را شکل می‌دهند.">
+        همچون ستون‌های استوار تالار آپادانا، این ابزارها و فناوری‌ها شالوده سرویس‌های بک‌اند من را شکل می‌دهند.
+      </p>
+      <div class="stack-groups">
+        <div class="stack-group">
+          <h3 data-en="Languages & Frameworks" data-fa="زبان‌ها و فریم‌ورک‌ها">زبان‌ها و فریم‌ورک‌ها</h3>
+          <div class="chip-row">
+            <span class="chip gold">Python</span>
+            <span class="chip gold">Django</span>
+            <span class="chip gold">Django REST</span>
+            <span class="chip gold">FastAPI</span>
+            <span class="chip">Aiogram</span>
+            <span class="chip">Celery</span>
+            <span class="chip">SQL</span>
           </div>
         </div>
-
-        <div class="about-grid">
-          <div class="about-text">
-            <p class="reveal"
-              data-en="I am a Junior Python Backend Developer focused on building maintainable and scalable systems. I work primarily with Django, Django REST Framework and FastAPI, and enjoy designing clean APIs, authentication flows and database schemas."
-              data-fa="من یک توسعه‌دهنده جونیور بک‌اند پایتون هستم که روی ساخت سیستم‌های قابل نگهداری و مقیاس‌پذیر تمرکز دارم. عمدتاً با Django، Django REST Framework و FastAPI کار می‌کنم و از طراحی APIهای تمیز، جریان‌های احراز هویت و ساختار پایگاه‌داده لذت می‌برم.">
-              من یک توسعه‌دهنده جونیور بک‌اند پایتون هستم که روی ساخت سیستم‌های قابل نگهداری و مقیاس‌پذیر تمرکز دارم. عمدتاً با Django، Django REST Framework و FastAPI کار می‌کنم و از طراحی APIهای تمیز، جریان‌های احراز هویت و ساختار پایگاه‌داده لذت می‌برم.
-            </p>
-            <p class="reveal reveal-delay-1"
-              data-en="Currently deepening my skills in Docker, Redis, Linux and deployment practices. I believe great engineering is quiet — it simply works, scales, and remains understandable months later."
-              data-fa="در حال حاضر دانش خود را در Docker، Redis، Linux و مباحث استقرار عمیق‌تر می‌کنم. معتقدم مهندسی خوب آرام است؛ فقط کار می‌کند، مقیاس‌پذیر است و ماه‌ها بعد هم قابل فهم باقی می‌ماند.">
-              در حال حاضر دانش خود را در Docker، Redis، Linux و مباحث استقرار عمیق‌تر می‌کنم. معتقدم مهندسی خوب آرام است؛ فقط کار می‌کند، مقیاس‌پذیر است و ماه‌ها بعد هم قابل فهم باقی می‌ماند.
-            </p>
-
-            <div class="about-stats">
-              <div class="stat-card reveal reveal-delay-2">
-                <svg class="stat-emblem" aria-hidden="true"><use href="#icon-boteh"/></svg>
-                <span class="stat-num">2+</span>
-                <span class="stat-label" data-en="Years of Experience" data-fa="سال تجربه">سال تجربه</span>
-              </div>
-              <div class="stat-card reveal reveal-delay-3">
-                <svg class="stat-emblem" aria-hidden="true"><use href="#icon-shamsa"/></svg>
-                <span class="stat-num">8+</span>
-                <span class="stat-label" data-en="Projects Delivered" data-fa="پروژه انجام‌شده">پروژه انجام‌شده</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-info-card tile-accent-card reveal reveal-delay-2">
-            <div class="tile-strip-img" aria-hidden="true"></div>
-            <div class="info-row">
-              <span class="info-icon" aria-hidden="true"><svg><use href="#icon-shamsa"/></svg></span>
-              <div>
-                <span class="info-label" data-en="Email" data-fa="ایمیل">ایمیل</span>
-                <span class="info-val" dir="ltr">alialhosseini.2025@gmail.com</span>
-              </div>
-            </div>
-            <div class="info-row">
-              <span class="info-icon" aria-hidden="true"><svg><use href="#icon-house"/></svg></span>
-              <div>
-                <span class="info-label" data-en="Location" data-fa="موقعیت">موقعیت</span>
-                <span class="info-val" data-en="Qom, Iran" data-fa="قم، ایران">قم، ایران</span>
-              </div>
-            </div>
-            <div class="info-row">
-              <span class="info-icon" aria-hidden="true"><svg><use href="#icon-persepolis"/></svg></span>
-              <div>
-                <span class="info-label" data-en="Education" data-fa="تحصیلات">تحصیلات</span>
-                <span class="info-val" data-en="B.Sc. Computer Engineering — University of Tehran" data-fa="کارشناسی مهندسی کامپیوتر — دانشگاه تهران">کارشناسی مهندسی کامپیوتر — دانشگاه تهران</span>
-              </div>
-            </div>
-            <div class="info-row">
-              <span class="info-icon" aria-hidden="true"><svg><use href="#icon-boteh"/></svg></span>
-              <div>
-                <span class="info-label" data-en="Status" data-fa="وضعیت">وضعیت</span>
-                <span class="info-val available" data-en="Open to work" data-fa="آماده به کار">آماده به کار</span>
-              </div>
-            </div>
-            <a href="assets/cv.pdf" class="btn-primary btn-full" target="_blank" rel="noopener">
-              <span data-en="Download CV" data-fa="دانلود رزومه">دانلود رزومه</span>
-            </a>
+        <div class="stack-group">
+          <h3 data-en="Data, Cache & Infrastructure" data-fa="پایگاه‌داده و زیرساخت">پایگاه‌داده و زیرساخت</h3>
+          <div class="chip-row">
+            <span class="chip turquoise">PostgreSQL</span>
+            <span class="chip turquoise">Redis</span>
+            <span class="chip turquoise">Docker</span>
+            <span class="chip">Linux</span>
+            <span class="chip">Nginx</span>
+            <span class="chip">Git & CI/CD</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         CHAPTER 03: OROSI STAINED-GLASS HALL (تالار اُرُسی) — SKILLS
-         ============================================================ -->
-    <section id="skills" class="house-chapter chapter-orosi" data-chapter-id="orosi" data-title-fa="۰۳ · تالار اُرُسی" data-title-en="03 · Orosi Hall">
-      <div class="orosi-light-beams" id="orosiBeams" aria-hidden="true"></div>
-      <div class="section-inner">
-        <div class="chapter-header reveal">
-          <div class="chapter-badge">
-            <svg><use href="#icon-orosi"/></svg>
-            <span data-en="Chapter 03 · Orosi Stained-Glass Hall" data-fa="فصل ۰۳ · تالار اُرُسی و نورهای رنگی">فصل ۰۳ · تالار اُرُسی و نورهای رنگی</span>
-          </div>
-          <h2 class="section-title" data-en="Tech Stack" data-fa="تک استک و مهارت‌ها">تک استک و مهارت‌ها</h2>
-        </div>
-
-        <!-- Real Orosi Window Feature Banner -->
-        <div class="orosi-window-frame reveal">
-          <img src="assets/materials/tabatabaei-stained-glass.jpg" alt="پنجره ارسی شیشه رنگی خانه طباطبایی" loading="lazy" />
-          <div class="orosi-caption">
-            <span data-en="Orosi Stained Glass — Each layer of backend engineering refracts into a cohesive system"
-                  data-fa="اُرُسی خانه طباطبایی — همانند شیشه‌های رنگی که یک نور واحد می‌سازند، ابزارهای بک‌اند یک سیستم یکپارچه خلق می‌کنند">
-              اُرُسی خانه طباطبایی — همانند شیشه‌های رنگی که یک نور واحد می‌سازند، ابزارهای بک‌اند یک سیستم یکپارچه خلق می‌کنند
-            </span>
-          </div>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-category tile-accent-card orosi-pane-lapis reveal">
-            <div class="skill-head">
-              <svg class="skill-icon" aria-hidden="true"><use href="#icon-boteh"/></svg>
-              <h3 data-en="Languages" data-fa="زبان‌ها">زبان‌ها</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag featured">Python</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">Bash</span>
-            </div>
-          </div>
-
-          <div class="skill-category tile-accent-card orosi-pane-turquoise reveal reveal-delay-1">
-            <div class="skill-head">
-              <svg class="skill-icon" aria-hidden="true"><use href="#icon-orosi"/></svg>
-              <h3 data-en="Frameworks" data-fa="فریم‌ورک‌ها">فریم‌ورک‌ها</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag featured">Django</span>
-              <span class="skill-tag featured">Django REST</span>
-              <span class="skill-tag featured">FastAPI</span>
-              <span class="skill-tag">Celery</span>
-              <span class="skill-tag">Aiogram</span>
-            </div>
-          </div>
-
-          <div class="skill-category tile-accent-card orosi-pane-gold reveal reveal-delay-2">
-            <div class="skill-head">
-              <svg class="skill-icon" aria-hidden="true"><use href="#icon-koozeh"/></svg>
-              <h3 data-en="Data & Cache" data-fa="داده و کش">داده و کش</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag featured">PostgreSQL</span>
-              <span class="skill-tag">Redis</span>
-              <span class="skill-tag">MySQL</span>
-              <span class="skill-tag">SQLite</span>
-            </div>
-          </div>
-
-          <div class="skill-category tile-accent-card orosi-pane-ruby reveal reveal-delay-3">
-            <div class="skill-head">
-              <svg class="skill-icon" aria-hidden="true"><use href="#icon-ziggurat"/></svg>
-              <h3 data-en="DevOps & Tools" data-fa="دواپس و ابزار">دواپس و ابزار</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag featured">Docker</span>
-              <span class="skill-tag">Linux</span>
-              <span class="skill-tag">Git</span>
-              <span class="skill-tag">Nginx</span>
-              <span class="skill-tag">CI/CD</span>
-            </div>
-          </div>
-        </div>
+    <!-- STATION 3: Hall of a Hundred Columns — Experience -->
+    <section class="station-panel" data-station="3" aria-label="تالار صدستون">
+      <div class="panel-eyebrow">
+        <svg aria-hidden="true"><use href="#icon-column"/></svg>
+        <span data-en="STATION 04 · HALL OF A HUNDRED COLUMNS" data-fa="ایستگاه ۰۴ · تالار صدستون و مسیر زمان">ایستگاه ۰۴ · تالار صدستون و مسیر زمان</span>
+      </div>
+      <h2 class="panel-title" data-en="Experience Timeline" data-fa="سوابق و مسیر حرفه‌ای">سوابق و مسیر حرفه‌ای</h2>
+      <div class="exp-list">
+        <article class="exp-card">
+          <span class="exp-date" data-en="2024 – Present" data-fa="۱۴۰۳ – اکنون">۱۴۰۳ – اکنون</span>
+          <h3 data-en="Backend Developer · Freelance & Personal" data-fa="توسعه‌دهنده بک‌اند · فریلنس و پروژه‌های شخصی">توسعه‌دهنده بک‌اند · فریلنس و پروژه‌های شخصی</h3>
+          <p data-en="Designing and deploying Telegram bots, REST APIs and scalable web backends with PostgreSQL, Redis, Docker and clean architecture."
+             data-fa="طراحی و استقرار ربات‌های تلگرام، REST API و بک‌اند وب با PostgreSQL، Redis، Docker و معماری تمیز.">
+            طراحی و استقرار ربات‌های تلگرام، REST API و بک‌اند وب با PostgreSQL، Redis، Docker و معماری تمیز.
+          </p>
+        </article>
+        <article class="exp-card">
+          <span class="exp-date" data-en="2023 – 2024" data-fa="۱۴۰۲ – ۱۴۰۳">۱۴۰۲ – ۱۴۰۳</span>
+          <h3 data-en="Python Developer · Academic & Side Projects" data-fa="توسعه‌دهنده پایتون · پروژه‌های دانشگاهی و جانبی">توسعه‌دهنده پایتون · پروژه‌های دانشگاهی و جانبی</h3>
+          <p data-en="Built library management systems, educational platforms with payment gateways and modular Django web applications."
+             data-fa="ساخت سیستم مدیریت کتابخانه، پلتفرم‌های آموزشی با درگاه پرداخت و وب‌اپلیکیشن‌های ماژولار Django.">
+            ساخت سیستم مدیریت کتابخانه، پلتفرم‌های آموزشی با درگاه پرداخت و وب‌اپلیکیشن‌های ماژولار Django.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- ============================================================
-         CHAPTER 04: ARCADE OF TIME (دالان زمان و طاق‌نماها) — EXPERIENCE
-         ============================================================ -->
-    <section id="experience" class="house-chapter chapter-arcade" data-chapter-id="arcade" data-title-fa="۰۴ · دالان زمان" data-title-en="04 · Arcade of Time">
-      <div class="section-inner">
-        <div class="chapter-header reveal">
-          <div class="chapter-badge">
-            <svg><use href="#icon-persepolis"/></svg>
-            <span data-en="Chapter 04 · Arcade of Time" data-fa="فصل ۰۴ · دالان زمان و طاق‌نماها">فصل ۰۴ · دالان زمان و طاق‌نماها</span>
-          </div>
-          <h2 class="section-title" data-en="Experience" data-fa="مسیر و سوابق کاری">مسیر و سوابق کاری</h2>
-        </div>
-
-        <div class="arcade-layout">
-          <div class="timeline" id="arcadeTimeline">
-            <div class="timeline-progress" id="timelineProgress"></div>
-
-            <article class="timeline-item reveal">
-              <div class="timeline-arch-thumb">
-                <img src="assets/materials/landmarks/si-o-se-pol.jpg" alt="سی‌وسه‌پل اصفهان" loading="lazy" />
-              </div>
-              <div class="timeline-body">
-                <div class="timeline-date" data-en="2024 – Present" data-fa="۱۴۰۳ – اکنون">۱۴۰۳ – اکنون</div>
-                <h3 class="timeline-title" data-en="Backend Developer" data-fa="توسعه‌دهنده بک‌اند">توسعه‌دهنده بک‌اند</h3>
-                <div class="timeline-company" data-en="Freelance & Personal Projects" data-fa="فریلنس و پروژه‌های شخصی">فریلنس و پروژه‌های شخصی</div>
-                <p class="timeline-desc"
-                  data-en="Designing and developing Telegram bots, REST APIs and web backends with PostgreSQL, Redis, Docker and clean architecture."
-                  data-fa="طراحی و توسعه ربات‌های تلگرام، REST API و بک‌اند وب با PostgreSQL، Redis، Docker و معماری تمیز.">
-                  طراحی و توسعه ربات‌های تلگرام، REST API و بک‌اند وب با PostgreSQL، Redis، Docker و معماری تمیز.
-                </p>
-              </div>
-            </article>
-
-            <article class="timeline-item reveal reveal-delay-1">
-              <div class="timeline-arch-thumb">
-                <img src="assets/materials/landmarks/persepolis.jpg" alt="تخت جمشید" loading="lazy" />
-              </div>
-              <div class="timeline-body">
-                <div class="timeline-date" data-en="2023 – 2024" data-fa="۱۴۰۲ – ۱۴۰۳">۱۴۰۲ – ۱۴۰۳</div>
-                <h3 class="timeline-title" data-en="Python Developer" data-fa="توسعه‌دهنده پایتون">توسعه‌دهنده پایتون</h3>
-                <div class="timeline-company" data-en="Academic & Side Projects" data-fa="پروژه‌های دانشگاهی و جانبی">پروژه‌های دانشگاهی و جانبی</div>
-                <p class="timeline-desc"
-                  data-en="Built library management systems, educational platforms with payment integration and various Django applications."
-                  data-fa="ساخت سیستم مدیریت کتابخانه، پلتفرم‌های آموزشی با درگاه پرداخت و انواع اپلیکیشن‌های Django.">
-                  ساخت سیستم مدیریت کتابخانه، پلتفرم‌های آموزشی با درگاه پرداخت و انواع اپلیکیشن‌های Django.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
+    <!-- STATION 4: Royal Treasury — Projects & Real Artifacts -->
+    <section class="station-panel" data-station="4" aria-label="خزانه شاهی و آثار">
+      <div class="panel-eyebrow">
+        <svg aria-hidden="true"><use href="#icon-boteh"/></svg>
+        <span data-en="STATION 05 · THE ROYAL TREASURY" data-fa="ایستگاه ۰۵ · خزانه آثار و پروژه‌ها">ایستگاه ۰۵ · خزانه آثار و پروژه‌ها</span>
       </div>
+      <h2 class="panel-title" data-en="Selected Works" data-fa="پروژه‌های برگزیده">پروژه‌های برگزیده</h2>
+      <div class="projects-compact">
+        <button class="proj-item" type="button" data-artifact="vidachain">
+          <div>
+            <strong>Vidachain Telegram Bot</strong>
+            <span data-en="Subscription, payments, Redis & Docker" data-fa="مدیریت اشتراک، پرداخت، Redis و Docker">مدیریت اشتراک، پرداخت، Redis و Docker</span>
+          </div>
+          <span class="proj-arrow">↗</span>
+        </button>
+        <button class="proj-item" type="button" data-artifact="alhoseini">
+          <div>
+            <strong>Alhoseini.com</strong>
+            <span data-en="Custom Django & PostgreSQL backend" data-fa="وب‌اپلیکیشن Django و PostgreSQL">وب‌اپلیکیشن Django و PostgreSQL</span>
+          </div>
+          <span class="proj-arrow">↗</span>
+        </button>
+        <button class="proj-item" type="button" data-artifact="academy">
+          <div>
+            <strong>Gholinejad Academy</strong>
+            <span data-en="Course platform with payment gateway" data-fa="پلتفرم آموزشی با درگاه پرداخت">پلتفرم آموزشی با درگاه پرداخت</span>
+          </div>
+          <span class="proj-arrow">↗</span>
+        </button>
+        <button class="proj-item" type="button" data-artifact="library">
+          <div>
+            <strong>Library Management</strong>
+            <span data-en="Roles, book tracking & reporting" data-fa="مدیریت کتابخانه، نقش‌ها و گزارش‌گیری">مدیریت کتابخانه، نقش‌ها و گزارش‌گیری</span>
+          </div>
+          <span class="proj-arrow">↗</span>
+        </button>
+      </div>
+      <button class="btn-ghost btn-wide" type="button" id="openHeritageGallery">
+        <span data-en="Inspect Real Iranian Photographs (10)" data-fa="مشاهده گنجینه تصاویر واقعی ایران (۱۰ اثر)">مشاهده گنجینه تصاویر واقعی ایران (۱۰ اثر)</span>
+      </button>
     </section>
 
-    <!-- ============================================================
-         CHAPTER 05: SHAHNESHIN & TAQCHEH ALCOVES (شاه‌نشین و طاقچه‌ها) — PROJECTS + HERITAGE
-         ============================================================ -->
-    <section id="projects" class="house-chapter chapter-shahneshin" data-chapter-id="shahneshin" data-title-fa="۰۵ · شاه‌نشین و طاقچه‌ها" data-title-en="05 · Shahneshin Gallery">
-      <div class="section-inner">
-        <div class="chapter-header reveal">
-          <div class="chapter-badge">
-            <svg><use href="#icon-hafez"/></svg>
-            <span data-en="Chapter 05 · Shahneshin & Taqcheh" data-fa="فصل ۰۵ · شاه‌نشین و طاقچه‌ها">فصل ۰۵ · شاه‌نشین و طاقچه‌ها</span>
-          </div>
-          <h2 class="section-title" data-en="Selected Projects" data-fa="پروژه‌های برگزیده">پروژه‌های برگزیده</h2>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card taqcheh-card reveal">
-            <div class="taqcheh-arch-top" aria-hidden="true">
-              <svg><use href="#icon-azadi"/></svg>
-              <span class="project-num">۰۱</span>
-            </div>
-            <div class="project-content">
-              <h3 class="project-title">Vidachain Telegram Bot</h3>
-              <p class="project-desc"
-                data-en="Full-featured subscription management bot with user plans, payment flow, PostgreSQL, Redis and Docker."
-                data-fa="ربات کامل مدیریت اشتراک با پلن کاربری، پرداخت، PostgreSQL، Redis و Docker.">
-                ربات کامل مدیریت اشتراک با پلن کاربری، پرداخت، PostgreSQL، Redis و Docker.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">PostgreSQL</span>
-                <span class="project-tag">Redis</span>
-                <span class="project-tag">Docker</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card taqcheh-card reveal reveal-delay-1">
-            <div class="taqcheh-arch-top" aria-hidden="true">
-              <svg><use href="#icon-shamsa"/></svg>
-              <span class="project-num">۰۲</span>
-            </div>
-            <div class="project-content">
-              <h3 class="project-title">Alhoseini.com</h3>
-              <p class="project-desc"
-                data-en="Django web application with custom backend logic and clean architecture."
-                data-fa="وب‌اپلیکیشن Django با منطق بک‌اند سفارشی و معماری تمیز.">
-                وب‌اپلیکیشن Django با منطق بک‌اند سفارشی و معماری تمیز.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Django</span>
-                <span class="project-tag">PostgreSQL</span>
-                <span class="project-tag">Python</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card taqcheh-card reveal reveal-delay-2">
-            <div class="taqcheh-arch-top" aria-hidden="true">
-              <svg><use href="#icon-hafez"/></svg>
-              <span class="project-num">۰۳</span>
-            </div>
-            <div class="project-content">
-              <h3 class="project-title">Gholinejad Academy</h3>
-              <p class="project-desc"
-                data-en="Educational platform with payment gateway, course management and authentication."
-                data-fa="پلتفرم آموزشی با درگاه پرداخت، مدیریت دوره و احراز هویت.">
-                پلتفرم آموزشی با درگاه پرداخت، مدیریت دوره و احراز هویت.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Django</span>
-                <span class="project-tag">Payment</span>
-                <span class="project-tag">Python</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card taqcheh-card reveal reveal-delay-3">
-            <div class="taqcheh-arch-top" aria-hidden="true">
-              <svg><use href="#icon-persepolis"/></svg>
-              <span class="project-num">۰۴</span>
-            </div>
-            <div class="project-content">
-              <h3 class="project-title">Library Management</h3>
-              <p class="project-desc"
-                data-en="Complete library backend with roles, book tracking and reporting."
-                data-fa="بک‌اند کامل کتابخانه با نقش‌ها، پیگیری کتاب و گزارش‌گیری.">
-                بک‌اند کامل کتابخانه با نقش‌ها، پیگیری کتاب و گزارش‌گیری.
-              </p>
-              <div class="project-tags">
-                <span class="project-tag">Django</span>
-                <span class="project-tag">SQLite</span>
-                <span class="project-tag">Python</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Real Iranian Materials & Ancient Landmarks Showcase -->
-        <div class="heritage-block reveal">
-          <div class="heritage-header">
-            <div>
-              <h3 data-en="Living Persian Heritage" data-fa="گنجینه تصاویر واقعی و میراث ایرانی">گنجینه تصاویر واقعی و میراث ایرانی</h3>
-              <p data-en="Click any piece to inspect the real Iranian craft or landmark." data-fa="روی هر اثر کلیک کنید تا با کیفیت کامل ببینید.">روی هر اثر کلیک کنید تا با کیفیت کامل ببینید.</p>
-            </div>
-            <div class="heritage-filters" role="tablist" aria-label="فیلتر آثار">
-              <button class="filter-btn active" type="button" data-filter="all" data-en="All" data-fa="همه">همه</button>
-              <button class="filter-btn" type="button" data-filter="landmark" data-en="Landmarks" data-fa="بناهای ایران">بناهای ایران</button>
-              <button class="filter-btn" type="button" data-filter="craft" data-en="Art & Craft" data-fa="هنر و متریال">هنر و متریال</button>
-            </div>
-          </div>
-
-          <div class="heritage-grid" id="heritageGrid">
-            <figure class="heritage-card" data-category="landmark" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/landmarks/persepolis.jpg" alt="تخت جمشید · پارسه" loading="lazy" /></div>
-              <figcaption data-en="Persepolis · Ancient Persia" data-fa="تخت جمشید · پارسه">تخت جمشید · پارسه</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="landmark" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/landmarks/azadi-tower.jpg" alt="برج آزادی · تهران" loading="lazy" /></div>
-              <figcaption data-en="Azadi Tower · Tehran" data-fa="برج آزادی · تهران">برج آزادی · تهران</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="landmark" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/landmarks/si-o-se-pol.jpg" alt="سی‌وسه‌پل · اصفهان" loading="lazy" /></div>
-              <figcaption data-en="Si-o-se-pol · Isfahan" data-fa="سی‌وسه‌پل · اصفهان">سی‌وسه‌پل · اصفهان</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="craft" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/iranian-tile.jpg" alt="کاشی‌کاری ایرانی" loading="lazy" /></div>
-              <figcaption data-en="Persian Tilework" data-fa="کاشی‌کاری ایرانی">کاشی‌کاری ایرانی</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="craft" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/tabatabaei-stained-glass.jpg" alt="اُرُسی خانه طباطبایی" loading="lazy" /></div>
-              <figcaption data-en="Orosi Stained Glass" data-fa="اُرُسی خانه طباطبایی">اُرُسی خانه طباطبایی</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="craft" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/qom-rug.jpg" alt="قالی ابریشم قم" loading="lazy" /></div>
-              <figcaption data-en="Qom Silk Carpet" data-fa="قالی ابریشم قم">قالی ابریشم قم</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="craft" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/tabatabaei-house.jpg" alt="خانه طباطبایی · کاشان" loading="lazy" /></div>
-              <figcaption data-en="Tabatabaei House · Kashan" data-fa="خانه طباطبایی · کاشان">خانه طباطبایی · کاشان</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="craft" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/persian-miniature.jpg" alt="نگارگری ایرانی" loading="lazy" /></div>
-              <figcaption data-en="Persian Miniature" data-fa="نگارگری ایرانی">نگارگری ایرانی</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="landmark" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/landmarks/milad-tower.jpg" alt="برج میلاد · تهران" loading="lazy" /></div>
-              <figcaption data-en="Milad Tower · Tehran" data-fa="برج میلاد · تهران">برج میلاد · تهران</figcaption>
-            </figure>
-            <figure class="heritage-card" data-category="landmark" tabindex="0">
-              <div class="heritage-img-wrap"><img src="assets/materials/landmarks/university-tehran.jpg" alt="سردر دانشگاه تهران" loading="lazy" /></div>
-              <figcaption data-en="University of Tehran" data-fa="سردر دانشگاه تهران">سردر دانشگاه تهران</figcaption>
-            </figure>
-          </div>
-        </div>
+    <!-- STATION 5: Desert Terrace at Night — Contact -->
+    <section class="station-panel" data-station="5" aria-label="ایوان شب و بادگیر">
+      <div class="panel-eyebrow">
+        <svg aria-hidden="true"><use href="#icon-badgir"/></svg>
+        <span data-en="STATION 06 · NIGHT TERRACE & WINDCATCHER" data-fa="ایستگاه ۰۶ · ایوان شب و بادگیر">ایستگاه ۰۶ · ایوان شب و بادگیر</span>
       </div>
-    </section>
-
-    <!-- ============================================================
-         CHAPTER 06: WINDCATCHER ROOFTOP AT NIGHT (پشت‌بام و بادگیر) — CONTACT
-         ============================================================ -->
-    <section id="contact" class="house-chapter chapter-rooftop" data-chapter-id="rooftop" data-title-fa="۰۶ · بام و بادگیر" data-title-en="06 · Windcatcher Rooftop">
-      <!-- Architectural Badgir Silhouette -->
-      <div class="rooftop-skyline" aria-hidden="true">
-        <svg viewBox="0 0 1200 180" preserveAspectRatio="none">
-          <path d="M0 180V135H95V88H145V135H210C230 98 280 98 300 135H430V72H450V60H510V72H530V135H690C715 94 775 94 800 135H960V82H975V68H1035V82H1050V135H1200V180Z" fill="currentColor"/>
-        </svg>
-      </div>
-
-      <div class="section-inner">
-        <div class="chapter-header reveal">
-          <div class="chapter-badge">
-            <svg><use href="#icon-badgir"/></svg>
-            <span data-en="Chapter 06 · Windcatcher Rooftop" data-fa="فصل ۰۶ · پشت‌بام و بادگیر در شب کویر">فصل ۰۶ · پشت‌بام و بادگیر در شب کویر</span>
-          </div>
-          <h2 class="section-title" data-en="Get in Touch" data-fa="در تماس باشید">در تماس باشید</h2>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-info">
-            <div class="lantern-glow" aria-hidden="true"></div>
-            <h3 class="reveal" data-en="Let's build something solid" data-fa="بیایید چیز محکمی بسازیم">بیایید چیز محکمی بسازیم</h3>
-            <p class="reveal reveal-delay-1"
-              data-en="I am open to freelance projects, full-time roles and interesting backend collaborations. Feel free to reach out."
-              data-fa="آماده پروژه‌های فریلنس، موقعیت تمام‌وقت و همکاری‌های جذاب بک‌اند هستم. خوشحال می‌شوم بشنوم.">
-              آماده پروژه‌های فریلنس، موقعیت تمام‌وقت و همکاری‌های جذاب بک‌اند هستم. خوشحال می‌شوم بشنوم.
-            </p>
-            <div class="contact-methods">
-              <a href="mailto:alialhosseini.2025@gmail.com" class="contact-method reveal reveal-delay-2">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 10.548l6.545-4.91C21.69 2.28 24 3.434 24 5.457z"/></svg>
-                <span dir="ltr">alialhosseini.2025@gmail.com</span>
-              </a>
-              <a href="https://t.me/seyed_ali_002" class="contact-method reveal reveal-delay-3" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                <span dir="ltr">@seyed_ali_002</span>
-              </a>
-              <a href="https://github.com/seyed-ali-002" class="contact-method reveal reveal-delay-4" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                <span dir="ltr">github.com/seyed-ali-002</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-form tile-accent-card reveal reveal-delay-1">
-            <form id="contactForm">
-              <div class="form-group">
-                <label for="contactName" data-en="Name" data-fa="نام">نام</label>
-                <input id="contactName" type="text" name="name" required />
-              </div>
-              <div class="form-group">
-                <label for="contactEmail" data-en="Email" data-fa="ایمیل">ایمیل</label>
-                <input id="contactEmail" type="email" name="email" required />
-              </div>
-              <div class="form-group">
-                <label for="contactMessage" data-en="Message" data-fa="پیام">پیام</label>
-                <textarea id="contactMessage" name="message" required></textarea>
-              </div>
-              <button type="submit" class="btn-primary btn-full">
-                <span data-en="Send Message" data-fa="ارسال پیام">ارسال پیام</span>
-              </button>
-              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
+      <h2 class="panel-title" data-en="Let's Build Something Enduring" data-fa="بیایید بنایی ماندگار بسازیم">بیایید بنایی ماندگار بسازیم</h2>
+      <form id="contactForm" class="compact-form">
+        <input type="text" name="name" required placeholder="نام / Name" aria-label="نام" />
+        <input type="email" name="email" required placeholder="ایمیل / Email" aria-label="ایمیل" />
+        <textarea name="message" required rows="3" placeholder="پیام شما / Your message..." aria-label="پیام"></textarea>
+        <button type="submit" class="btn-primary btn-wide">
+          <span data-en="Send Message" data-fa="ارسال پیام">ارسال پیام</span>
+        </button>
+        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+      </form>
+      <div class="direct-links">
+        <a href="mailto:alialhosseini.2025@gmail.com" dir="ltr">alialhosseini.2025@gmail.com</a>
+        <a href="https://t.me/seyed_ali_002" target="_blank" rel="noopener" dir="ltr">@seyed_ali_002</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-ornament" aria-hidden="true">
-        <svg><use href="#icon-shamsa"/></svg>
-      </div>
-      <p data-en="© 2026 Seyed Ali Alhosseini · Interactive Persian House Portfolio"
-         data-fa="© ۱۴۰۵ سید علی الحسینی · سرای دیجیتال و پورتفلیو با الهام از معماری ایرانی">
-        © ۱۴۰۵ سید علی الحسینی · سرای دیجیتال و پورتفلیو با الهام از معماری ایرانی
-      </p>
+  <!-- Museum Inspection Drawer (Opened by 3D Hotspots, Projects, or Heritage Gallery) -->
+  <aside class="inspector-drawer" id="inspectorDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-tag" id="drawerTag">اثر و جزئیات</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="بستن">×</button>
     </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Bottom Monument Waypoint Navigator (Getty Persepolis Style) -->
+  <footer class="hud-bottom" aria-label="ناوبری ایستگاه‌های تخت جمشید">
+    <button class="nav-step-btn" id="prevStationBtn" type="button" aria-label="ایستگاه قبلی">‹</button>
+
+    <div class="waypoints-track">
+      <div class="waypoints-line"><span class="waypoints-progress" id="waypointsProgress"></span></div>
+      <button class="waypoint active" type="button" data-station="0">
+        <span class="wp-dot"></span>
+        <span class="wp-label" data-en="Gate of Nations" data-fa="دروازه ملل">دروازه ملل</span>
+      </button>
+      <button class="waypoint" type="button" data-station="1">
+        <span class="wp-dot"></span>
+        <span class="wp-label" data-en="Courtyard" data-fa="صفه و حوض">صفه و حوض</span>
+      </button>
+      <button class="waypoint" type="button" data-station="2">
+        <span class="wp-dot"></span>
+        <span class="wp-label" data-en="Apadana" data-fa="تالار آپادانا">تالار آپادانا</span>
+      </button>
+      <button class="waypoint" type="button" data-station="3">
+        <span class="wp-dot"></span>
+        <span class="wp-label" data-en="100 Columns" data-fa="صدستون">صدستون</span>
+      </button>
+      <button class="waypoint" type="button" data-station="4">
+        <span class="wp-dot"></span>
+        <span class="wp-label" data-en="Treasury" data-fa="خزانه و آثار">خزانه و آثار</span>
+      </button>
+      <button class="waypoint" type="button" data-station="5">
+        <span class="wp-dot"></span>
+        <span class="wp-label" data-en="Night Terrace" data-fa="ایوان شب">ایوان شب</span>
+      </button>
+    </div>
+
+    <button class="nav-step-btn" id="nextStationBtn" type="button" aria-label="ایستگاه بعدی">›</button>
   </footer>
 
-  <!-- Lightbox Modal for Real Persian Materials -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="بستن">×</button>
-    <figure class="lightbox-figure">
-      <img id="lightboxImg" src="" alt="" />
-      <figcaption id="lightboxCaption"></figcaption>
-    </figure>
+  <!-- Scroll Hint Badge -->
+  <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+    <span data-en="Scroll or click glowing markers in 3D" data-fa="اسکرول کنید یا روی نقاط درخشان صحنه کلیک کنید">اسکرول کنید یا روی نقاط درخشان صحنه کلیک کنید</span>
   </div>
 
-  <!-- Custom Boteh-Jegheh Floating Back-to-Top -->
-  <button id="backToTop" type="button" aria-label="بازگشت به بالا" title="بازگشت به بالا">
-    <svg class="boteh-svg" viewBox="0 0 64 64" aria-hidden="true">
-      <use href="#icon-boteh"/>
-    </svg>
-    <span class="boteh-up" aria-hidden="true">↑</span>
-  </button>
-
-  <script src="main.js"></script>
+  <!-- Three.js (ES Module) + App Entry -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
