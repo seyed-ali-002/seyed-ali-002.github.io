@@ -43,53 +43,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const scene3d = window.PersepolisScene;
 
+  // Ensure every <img> has a clean fallback if a network hiccup happens on GitHub Pages
+  document.querySelectorAll('img').forEach((img) => {
+    img.addEventListener('error', () => {
+      if (!img.dataset.fallbackApplied) {
+        img.dataset.fallbackApplied = '1';
+        img.src = './assets/materials/qom-rug.jpg';
+      }
+    });
+  });
+
   const worldMeta = {
     persepolis: {
       emblem: '#icon-wing',
       coords: '29°56′04″N · 52°53′25″E — PARSA',
-      brandSub: 'PARSA · BACKEND DEV',
-      titleFa: 'پارسه دیجیتال · سید علی الحسینی',
-      titleEn: 'PERSEPOLIS · SEYED ALI',
-      subFa: 'از دروازه ملل عبور کنید و در یک سفر سه‌بعدی تعاملی میان مهندسی بک‌اند، معماری هخامنشی و هنر اصیل ایرانی قدم بزنید.',
-      subEn: 'Step through the Gate of All Nations into an interactive 3D journey across backend engineering, Achaemenid architecture, and Persian craft.',
-      heroNextFa: 'ورود به آپادانا',
-      heroNextEn: 'Enter Apadana',
+      brandSub: 'PYTHON & DJANGO BACKEND',
+      titleFa: 'سید علی الحسینی · پارسه دیجیتال',
+      titleEn: 'SEYED ALI · PERSEPOLIS 3D',
+      subFa: 'توسعه‌دهنده بک‌اند پایتون و جنگو؛ دنیای سه‌بعدی دلخواهتان را انتخاب کنید تا رزومه، مهارت‌های فنی و پروژه‌های واقعی را ببینید.',
+      subEn: 'Python & Django Backend Developer — choose your 3D architectural world to explore my resume, backend stack, and production projects.',
+      heroNextFa: 'درباره من و سوابق',
+      heroNextEn: 'About & Experience',
       plates: {
-        1: { src: 'assets/materials/landmarks/persepolis.jpg', fa: 'تخت جمشید · پارسه', en: 'Persepolis · Fars, Iran' },
-        2: { src: 'assets/materials/tabatabaei-stained-glass.jpg', fa: 'نورپردازی اُرُسی و هندسه ایرانی', en: 'Persian Orosi Light & Geometry' },
-        3: { src: 'assets/materials/landmarks/si-o-se-pol.jpg', fa: 'سی‌وسه‌پل · اصفهان', en: 'Si-o-se-pol · Isfahan, Iran' }
+        1: { src: './assets/materials/landmarks/persepolis.jpg', fa: 'تخت جمشید · پارسه', en: 'Persepolis · Fars, Iran' },
+        2: { src: './assets/materials/tabatabaei-stained-glass.jpg', fa: 'نورپردازی اُرُسی و هندسه ایرانی', en: 'Persian Orosi Light & Geometry' },
+        3: { src: './assets/materials/landmarks/si-o-se-pol.jpg', fa: 'سی‌وسه‌پل · اصفهان', en: 'Si-o-se-pol · Isfahan, Iran' }
       },
       stops: [
-        { icon: '#icon-gate', navFa: 'دروازه ملل', navEn: 'Gate', hudFa: 'دروازه ملل · ورودی', hudEn: 'Gate of All Nations', eyeFa: 'بنای اول · دروازه ملل', eyeEn: 'MONUMENT I · GATE OF ALL NATIONS' },
-        { icon: '#icon-column', navFa: 'آپادانا', navEn: 'Apadana', hudFa: 'کاخ آپادانا · درباره من', hudEn: 'Apadana Palace · About', eyeFa: 'بنای دوم · کاخ آپادانا', eyeEn: 'MONUMENT II · APADANA PALACE' },
-        { icon: '#icon-orosi', navFa: 'صدستون', navEn: '100 Columns', hudFa: 'تالار صدستون · مهارت‌ها', hudEn: 'Hundred Columns · Stack', eyeFa: 'بنای سوم · تالار صدستون', eyeEn: 'MONUMENT III · HALL OF 100 COLUMNS' },
-        { icon: '#icon-stairs', navFa: 'کاخ تچر', navEn: 'Tachara', hudFa: 'کاخ تچر · سوابق کاری', hudEn: 'Tachara Palace · Experience', eyeFa: 'بنای چهارم · پلکان و کاخ تچر', eyeEn: 'MONUMENT IV · TACHARA PALACE' },
-        { icon: '#icon-treasury', navFa: 'خزانه', navEn: 'Treasury', hudFa: 'خزانه شاهی · پروژه‌ها', hudEn: 'Royal Treasury · Projects', eyeFa: 'بنای پنجم · خزانه شاهی', eyeEn: 'MONUMENT V · ROYAL TREASURY' },
-        { icon: '#icon-terrace', navFa: 'کوه رحمت', navEn: 'Terrace', hudFa: 'صفه کوه رحمت · تماس', hudEn: 'Rahmat Terrace · Contact', eyeFa: 'بنای ششم · صفه کوه رحمت در شب', eyeEn: 'MONUMENT VI · RAHMAT TERRACE' }
+        { icon: '#icon-gate', navFa: 'دروازه ملل', navEn: 'Gate', hudFa: 'دروازه ملل · معرفی', hudEn: 'Gate · Profile', eyeFa: 'دروازه ملل · معرفی حرفه‌ای', eyeEn: 'GATE OF NATIONS · PROFILE' },
+        { icon: '#icon-column', navFa: 'آپادانا', navEn: 'Apadana', hudFa: 'کاخ آپادانا · درباره من', hudEn: 'Apadana · About Me', eyeFa: 'کاخ آپادانا · درباره من', eyeEn: 'APADANA · ABOUT ME' },
+        { icon: '#icon-orosi', navFa: 'صدستون', navEn: '100 Columns', hudFa: 'تالار صدستون · مهارت‌ها', hudEn: '100 Columns · Tech Stack', eyeFa: 'تالار صدستون · مهارت‌های فنی', eyeEn: '100 COLUMNS · TECH STACK' },
+        { icon: '#icon-stairs', navFa: 'کاخ تچر', navEn: 'Tachara', hudFa: 'کاخ تچر · سوابق کاری', hudEn: 'Tachara · Experience', eyeFa: 'کاخ تچر · سوابق کاری', eyeEn: 'TACHARA · EXPERIENCE' },
+        { icon: '#icon-treasury', navFa: 'خزانه', navEn: 'Treasury', hudFa: 'خزانه شاهی · پروژه‌ها', hudEn: 'Treasury · Projects', eyeFa: 'خزانه شاهی · پروژه‌های شاخص', eyeEn: 'ROYAL TREASURY · PROJECTS' },
+        { icon: '#icon-terrace', navFa: 'کوه رحمت', navEn: 'Terrace', hudFa: 'صفه کوه رحمت · تماس', hudEn: 'Terrace · Contact', eyeFa: 'صفه کوه رحمت · ارتباط و همکاری', eyeEn: 'RAHMAT TERRACE · CONTACT' }
       ]
     },
     house: {
       emblem: '#icon-house',
       coords: '33°59′18″N · 51°26′36″E — KASHAN & YAZD',
-      brandSub: 'PERSIAN HOUSE · BACKEND DEV',
-      titleFa: 'خانه ایرانی · سید علی الحسینی',
-      titleEn: 'PERSIAN HOUSE · SEYED ALI',
-      subFa: 'از سردر و هشتی وارد حیاط مرکزی و حوض فیروزه‌ای شوید و در تالار اُرُسی، شاه‌نشین و بام بادگیرها با مهندسی بک‌اند آشنا شوید.',
-      subEn: 'Enter through the Hashti portal into a 3D traditional Persian courtyard house — Howz, Orosi stained-glass hall, Shahneshin, and Yazd windcatchers.',
-      heroNextFa: 'ورود به حیاط و حوض',
-      heroNextEn: 'Enter the Courtyard',
+      brandSub: 'PYTHON & DJANGO BACKEND',
+      titleFa: 'سید علی الحسینی · خانه ایرانی',
+      titleEn: 'SEYED ALI · PERSIAN HOUSE 3D',
+      subFa: 'توسعه‌دهنده بک‌اند پایتون و جنگو؛ از هشتی و حوض فیروزه‌ای تا تالار اُرُسی و بادگیرهای یزد قدم بزنید و رزومه و پروژه‌ها را ببینید.',
+      subEn: 'Python & Django Backend Developer — walk through a traditional 3D Persian courtyard house to inspect my backend experience and projects.',
+      heroNextFa: 'درباره من و سوابق',
+      heroNextEn: 'About & Experience',
       plates: {
-        1: { src: 'assets/materials/tabatabaei-house.jpg', fa: 'حیاط خانه طباطبایی · کاشان', en: 'Tabatabaei Courtyard · Kashan' },
-        2: { src: 'assets/materials/tabatabaei-stained-glass.jpg', fa: 'پنجره اُرُسی و نورهای رنگی', en: 'Orosi Stained-Glass Hall' },
-        3: { src: 'assets/materials/iranian-tile.jpg', fa: 'کاشی‌کاری و دالان طاق‌نما', en: 'Persian Tilework & Arcade' }
+        1: { src: './assets/materials/tabatabaei-house.jpg', fa: 'حیاط خانه طباطبایی · کاشان', en: 'Tabatabaei Courtyard · Kashan' },
+        2: { src: './assets/materials/tabatabaei-stained-glass.jpg', fa: 'پنجره اُرُسی و نورهای رنگی', en: 'Orosi Stained-Glass Hall' },
+        3: { src: './assets/materials/iranian-tile.jpg', fa: 'کاشی‌کاری و دالان طاق‌نما', en: 'Persian Tilework & Arcade' }
       },
       stops: [
-        { icon: '#icon-house', navFa: 'سردر و هشتی', navEn: 'Hashti', hudFa: 'سردر و هشتی · ورودی', hudEn: 'Hashti Portal · Entry', eyeFa: 'فضای اول · سردر و هشتی', eyeEn: 'SPACE I · HASHTI PORTAL' },
-        { icon: '#icon-howz', navFa: 'حیاط و حوض', navEn: 'Courtyard', hudFa: 'حیاط و حوض · درباره من', hudEn: 'Courtyard & Howz · About', eyeFa: 'فضای دوم · حیاط مرکزی و حوض فیروزه‌ای', eyeEn: 'SPACE II · COURTYARD & HOWZ' },
-        { icon: '#icon-orosi', navFa: 'تالار اُرُسی', navEn: 'Orosi Hall', hudFa: 'تالار اُرُسی · مهارت‌ها', hudEn: 'Orosi Hall · Tech Stack', eyeFa: 'فضای سوم · تالار اُرُسی و قالی قم', eyeEn: 'SPACE III · OROSI STAINED-GLASS HALL' },
-        { icon: '#icon-stairs', navFa: 'دالان طاق‌نما', navEn: 'Arcade', hudFa: 'دالان طاق‌نما · سوابق کاری', hudEn: 'Pointed-Arch Arcade · Work', eyeFa: 'فضای چهارم · دالان و طاق‌نماها', eyeEn: 'SPACE IV · POINTED-ARCH ARCADE' },
-        { icon: '#icon-shamsa', navFa: 'شاه‌نشین', navEn: 'Shahneshin', hudFa: 'شاه‌نشین · پروژه‌ها', hudEn: 'Shahneshin · Projects', eyeFa: 'فضای پنجم · شاه‌نشین و طاقچه‌ها', eyeEn: 'SPACE V · SHAHNESHIN ALCOVES' },
-        { icon: '#icon-badgir', navFa: 'بام و بادگیر', navEn: 'Rooftop', hudFa: 'پشت‌بام و بادگیر · تماس', hudEn: 'Yazd Badgir Rooftop · Contact', eyeFa: 'فضای ششم · پشت‌بام و بادگیرهای یزد', eyeEn: 'SPACE VI · YAZD BADGIR ROOFTOP' }
+        { icon: '#icon-house', navFa: 'سردر و هشتی', navEn: 'Hashti', hudFa: 'سردر و هشتی · معرفی', hudEn: 'Hashti · Profile', eyeFa: 'سردر و هشتی · معرفی حرفه‌ای', eyeEn: 'HASHTI PORTAL · PROFILE' },
+        { icon: '#icon-howz', navFa: 'حیاط و حوض', navEn: 'Courtyard', hudFa: 'حیاط و حوض · درباره من', hudEn: 'Courtyard · About Me', eyeFa: 'حیاط مرکزی · درباره من', eyeEn: 'COURTYARD · ABOUT ME' },
+        { icon: '#icon-orosi', navFa: 'تالار اُرُسی', navEn: 'Orosi Hall', hudFa: 'تالار اُرُسی · مهارت‌ها', hudEn: 'Orosi Hall · Tech Stack', eyeFa: 'تالار اُرُسی · مهارت‌های فنی', eyeEn: 'OROSI HALL · TECH STACK' },
+        { icon: '#icon-stairs', navFa: 'دالان طاق‌نما', navEn: 'Arcade', hudFa: 'دالان طاق‌نما · سوابق کاری', hudEn: 'Arcade · Experience', eyeFa: 'دالان طاق‌نما · سوابق کاری', eyeEn: 'POINTED-ARCH ARCADE · EXPERIENCE' },
+        { icon: '#icon-shamsa', navFa: 'شاه‌نشین', navEn: 'Shahneshin', hudFa: 'شاه‌نشین · پروژه‌ها', hudEn: 'Shahneshin · Projects', eyeFa: 'شاه‌نشین · پروژه‌های شاخص', eyeEn: 'SHAHNESHIN · PROJECTS' },
+        { icon: '#icon-badgir', navFa: 'بام و بادگیر', navEn: 'Rooftop', hudFa: 'بام و بادگیر · تماس', hudEn: 'Rooftop · Contact', eyeFa: 'پشت‌بام و بادگیر · ارتباط و همکاری', eyeEn: 'BADGIR ROOFTOP · CONTACT' }
       ]
     }
   };
@@ -148,11 +158,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (useEl) useEl.setAttribute('href', meta.emblem);
     }
 
-    // Update world picker cards & top HUD pills
     worldCards.forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-select-world') === currentWorld));
     worldPills.forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-switch-world') === currentWorld));
 
-    // Update chapter eyebrows & bottom bar stops
     meta.stops.forEach((stop, i) => {
       const eyeIcon = document.getElementById(`eyebrowIcon${i}`);
       const eyeText = document.getElementById(`eyebrowText${i}`);
@@ -164,7 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (navLabel) navLabel.textContent = isFa ? stop.navFa : stop.navEn;
     });
 
-    // Update photographic plates
     [1, 2, 3].forEach((num) => {
       const plate = meta.plates[num];
       const imgEl = document.getElementById(`plateImg${num}`);
@@ -219,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modeToggle) modeToggle.classList.toggle('is-active', isExploreMode);
     if (modeLabel) {
       if (isExploreMode) {
-        modeLabel.textContent = currentLang === 'fa' ? 'بازگشت به روایت' : 'Guided Story';
+        modeLabel.textContent = currentLang === 'fa' ? 'بازگشت به رزومه' : 'Guided Resume';
       } else {
         modeLabel.textContent = currentLang === 'fa' ? 'کاوش سه‌بعدی' : '3D Explore';
       }
