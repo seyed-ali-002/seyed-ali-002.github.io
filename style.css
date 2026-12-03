@@ -1134,9 +1134,105 @@ body:not(.rtl) .hotspot-drawer {
 }
 .lightbox-figure figcaption { margin-top: 12px; color: #F5EFE3; font-weight: 600; }
 
+/* ---------- Dual-World Selector (Intro Cards & Top HUD Pills) ---------- */
+.world-picker {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.world-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  padding: 13px 16px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(226, 184, 107, 0.25);
+  color: #F5EFE3;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.world-card svg {
+  width: 30px;
+  height: 30px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.world-card strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #F7F1E4;
+}
+
+.world-card small {
+  display: block;
+  font-size: 0.72rem;
+  color: #BFB6A5;
+  margin-top: 2px;
+}
+
+.world-card:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-2px);
+}
+
+.world-card.active {
+  border-color: var(--gold-bright);
+  background: rgba(226, 184, 107, 0.16);
+  box-shadow: 0 0 0 1px rgba(244, 196, 48, 0.35), 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.world-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-border);
+  gap: 3px;
+}
+
+.world-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: transparent;
+  border: none;
+  color: var(--text-2);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.world-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.world-pill:hover {
+  color: var(--gold-bright);
+}
+
+.world-pill.active {
+  background: var(--gold);
+  color: var(--btn-ink);
+}
+
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .hud-center { display: none; }
+}
+
+@media (max-width: 900px) {
   .story-chapter,
   .story-chapter:nth-child(even) {
     justify-content: center;
@@ -1151,6 +1247,12 @@ body:not(.rtl) .hotspot-drawer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .monument-stop span { font-size: 0.64rem; }
+}
+
+@media (max-width: 640px) {
+  .world-picker { grid-template-columns: 1fr; }
+  .world-pill span { display: none; }
+  .world-pill { padding: 6px 8px; }
 }
 
 @media (max-width: 560px) {

@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Seyed Ali Alhosseini — Interactive 3D Persepolis Architectural Portfolio & Resume." />
-  <title>سید علی الحسینی | پارسه دیجیتال — Seyed Ali Alhosseini</title>
+  <meta name="description" content="Seyed Ali Alhosseini — Interactive 3D Persepolis & Persian House Architectural Portfolio." />
+  <title>سید علی الحسینی | پارسه و خانه ایرانی — Seyed Ali Alhosseini</title>
   <link rel="shortcut icon" href="assets/profile.png" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="rtl" data-chapter="gate" data-mode="story">
-  <!-- Custom Persian & Achaemenid SVG Icon Sprite -->
+<body class="rtl" data-chapter="gate" data-mode="story" data-world="persepolis">
+  <!-- Custom Persian, Achaemenid & Iranian House SVG Icon Sprite -->
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="icon-shamsa" viewBox="0 0 64 64">
@@ -57,9 +57,25 @@
         <path d="M8 48L24 22L36 36L46 24L56 48H8Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <circle cx="44" cy="14" r="4" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6"/>
       </symbol>
-      <symbol id="icon-boteh" viewBox="0 0 64 64">
-        <path d="M35 8C25 8 16 17 15 30C14 44 22 55 34 56C44 57 51 49 51 39C51 30 45 24 38 22C33 21 31 17 34 14C37 11 41 13 42 16C44 11 40 8 35 8Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="33" cy="37" r="2.2" fill="currentColor"/>
+      <symbol id="icon-house" viewBox="0 0 64 64">
+        <path d="M10 52V20H54V52H10Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M22 52V33C22 27 27 23 32 21C37 23 42 27 42 33V52" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2"/>
+        <rect x="14" y="28" width="5" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="45" y="28" width="5" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M24 56H40" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-howz" viewBox="0 0 64 64">
+        <rect x="10" y="28" width="44" height="22" rx="4" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
+        <path d="M32 28V16M32 16C28 16 25 19 24 23M32 16C36 16 39 19 40 23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M16 39C21 36 27 42 32 39C37 36 43 42 48 39" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-badgir" viewBox="0 0 64 64">
+        <path d="M16 14H48V38H16V14Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 14L16 10H48L52 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="23" y1="14" x2="23" y2="38" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="32" y1="14" x2="32" y2="38" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="41" y1="14" x2="41" y2="38" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M10 54V42C10 39 13 38 16 38H48C51 38 54 39 54 42V54H10Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
       </symbol>
       <symbol id="icon-explore" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -68,7 +84,7 @@
     </defs>
   </svg>
 
-  <!-- Fullscreen Real-Time 3D WebGL Persepolis Stage -->
+  <!-- Fullscreen Real-Time 3D WebGL Architectural Stage (Persepolis + Persian House) -->
   <div class="webgl-stage" id="webglStage" aria-hidden="true">
     <canvas id="persepolisCanvas"></canvas>
     <div class="stage-vignette"></div>
@@ -78,31 +94,52 @@
   <!-- Interactive 3D Projected Hotspots Layer (visible in 3D Explore Mode) -->
   <div class="hotspots-layer" id="hotspotsLayer" aria-label="نقاط تعاملی بناها"></div>
 
-  <!-- Cinematic Museum Intro Curtain (Getty Persepolis Reimagined Style) -->
+  <!-- Cinematic Museum Intro Curtain with World Selector -->
   <div class="intro-curtain" id="introCurtain">
     <div class="intro-inner">
       <div class="intro-emblem" aria-hidden="true">
-        <svg><use href="#icon-wing"/></svg>
+        <svg id="introEmblemSvg"><use href="#icon-wing"/></svg>
       </div>
-      <p class="intro-kicker" data-en="PERSIAN ARCHITECTURAL DIGITAL EXPERIENCE" data-fa="تجربه تعاملی و سه‌بعدی با الهام از تخت جمشید">تجربه تعاملی و سه‌بعدی با الهام از تخت جمشید</p>
-      <h1 class="intro-title">
-        <span class="intro-title-main" data-en="PERSEPOLIS · SEYED ALI" data-fa="پارسه دیجیتال · سید علی الحسینی">پارسه دیجیتال · سید علی الحسینی</span>
-      </h1>
-      <p class="intro-sub"
-        data-en="Step through the Gate of All Nations into an interactive 3D journey across backend engineering, Persian architecture, and enduring craft."
-        data-fa="از دروازه ملل عبور کنید و در یک سفر سه‌بعدی تعاملی میان مهندسی بک‌اند، معماری هخامنشی و هنر اصیل ایرانی قدم بزنید.">
-        از دروازه ملل عبور کنید و در یک سفر سه‌بعدی تعاملی میان مهندسی بک‌اند، معماری هخامنشی و هنر اصیل ایرانی قدم بزنید.
+      <p class="intro-kicker" id="introKicker"
+         data-en="DUAL PERSIAN ARCHITECTURAL 3D EXPERIENCE"
+         data-fa="تجربه تعاملی و سه‌بعدی معماری ایران">
+        تجربه تعاملی و سه‌بعدی معماری ایران
       </p>
+      <h1 class="intro-title">
+        <span class="intro-title-main" id="introTitleMain">پارسه دیجیتال · سید علی الحسینی</span>
+      </h1>
+      <p class="intro-sub" id="introSub">
+        از میان دو دنیای سه‌بعدی «تخت جمشید» یا «خانه ایرانی» انتخاب کنید و در یک سفر تعاملی میان مهندسی بک‌اند و معماری اصیل ایرانی قدم بزنید.
+      </p>
+
+      <!-- Dual World Selector Cards -->
+      <div class="world-picker" role="radiogroup" aria-label="انتخاب دنیای سه‌بعدی">
+        <button class="world-card active" type="button" data-select-world="persepolis">
+          <svg aria-hidden="true"><use href="#icon-column"/></svg>
+          <div>
+            <strong data-en="Persepolis" data-fa="تخت جمشید">تخت جمشید</strong>
+            <small data-en="Achaemenid Terrace & Palaces" data-fa="دروازه ملل، آپادانا و تالار صدستون">دروازه ملل، آپادانا و تالار صدستون</small>
+          </div>
+        </button>
+        <button class="world-card" type="button" data-select-world="house">
+          <svg aria-hidden="true"><use href="#icon-house"/></svg>
+          <div>
+            <strong data-en="Persian House" data-fa="خانه ایرانی">خانه ایرانی</strong>
+            <small data-en="Hashti, Courtyard, Orosi & Badgir" data-fa="هشتی، حوض فیروزه‌ای، اُرُسی و بادگیر">هشتی، حوض فیروزه‌ای، اُرُسی و بادگیر</small>
+          </div>
+        </button>
+      </div>
+
       <div class="intro-actions">
         <button class="btn-gold-solid" id="enterStoryBtn" type="button">
           <span data-en="Begin Guided Journey" data-fa="آغاز سفر روایی">آغاز سفر روایی</span>
         </button>
         <button class="btn-gold-outline" id="enterExploreBtn" type="button">
           <svg class="btn-svg" aria-hidden="true"><use href="#icon-explore"/></svg>
-          <span data-en="Explore 3D Terrace" data-fa="کاوش آزاد سه‌بعدی">کاوش آزاد سه‌بعدی</span>
+          <span data-en="Explore 3D World" data-fa="کاوش آزاد سه‌بعدی">کاوش آزاد سه‌بعدی</span>
         </button>
       </div>
-      <div class="intro-coords" dir="ltr">29°56′04″N · 52°53′25″E — PARSA</div>
+      <div class="intro-coords" id="introCoords" dir="ltr">29°56′04″N · 52°53′25″E — PARSA</div>
     </div>
   </div>
 
@@ -113,17 +150,29 @@
         <svg class="brand-icon" aria-hidden="true"><use href="#icon-shamsa"/></svg>
         <div class="brand-text">
           <strong data-en="Seyed Ali" data-fa="سید علی الحسینی">سید علی الحسینی</strong>
-          <small dir="ltr">PARSA · BACKEND DEV</small>
+          <small id="brandSubtitle" dir="ltr">PARSA · BACKEND DEV</small>
         </div>
       </a>
 
       <div class="hud-center" id="hudChapterDisplay">
         <span class="hud-index" id="hudIndex">۰۱ / ۰۶</span>
         <span class="hud-sep" aria-hidden="true">|</span>
-        <span class="hud-monument" id="hudMonument" data-en="Gate of All Nations" data-fa="دروازه ملل · ورودی">دروازه ملل · ورودی</span>
+        <span class="hud-monument" id="hudMonument">دروازه ملل · ورودی</span>
       </div>
 
       <div class="hud-controls">
+        <!-- Quick Dual-World Switcher -->
+        <div class="world-switcher" role="group" aria-label="تغییر دنیا">
+          <button class="world-pill active" type="button" data-switch-world="persepolis">
+            <svg aria-hidden="true"><use href="#icon-column"/></svg>
+            <span data-en="Persepolis" data-fa="تخت جمشید">تخت جمشید</span>
+          </button>
+          <button class="world-pill" type="button" data-switch-world="house">
+            <svg aria-hidden="true"><use href="#icon-house"/></svg>
+            <span data-en="Persian House" data-fa="خانه ایرانی">خانه ایرانی</span>
+          </button>
+        </div>
+
         <button class="hud-btn hud-btn-explore" id="modeToggle" type="button" title="تغییر بین حالت روایی و کاوش آزاد سه‌بعدی">
           <svg class="hud-btn-svg" aria-hidden="true"><use href="#icon-explore"/></svg>
           <span id="modeLabel" data-en="3D Explore" data-fa="کاوش سه‌بعدی">کاوش سه‌بعدی</span>
@@ -141,20 +190,21 @@
 
   <!-- Explore Mode Hint Pill -->
   <div class="explore-hint" id="exploreHint" aria-hidden="true">
-    <span data-en="Drag to orbit the 3D Persepolis terrace · Click golden markers to inspect"
-          data-fa="برای چرخش دوربین در تخت جمشید درگ کنید · روی نشانگرهای طلایی کلیک کنید">
-      برای چرخش دوربین در تخت جمشید درگ کنید · روی نشانگرهای طلایی کلیک کنید
+    <span id="exploreHintText"
+          data-en="Drag to orbit the 3D scene · Scroll to zoom · Click golden markers to inspect"
+          data-fa="برای چرخش دوربین درگ کنید · با اسکرول زوم کنید · روی نشانگرهای طلایی کلیک کنید">
+      برای چرخش دوربین درگ کنید · با اسکرول زوم کنید · روی نشانگرهای طلایی کلیک کنید
     </span>
   </div>
 
-  <!-- Guided Editorial Story Chapters (Positioned cleanly to the side so 3D world breathes) -->
+  <!-- Guided Editorial Story Chapters -->
   <main class="story-container" id="storyContainer">
-    <!-- CHAPTER 01: GATE OF ALL NATIONS — HERO -->
-    <section id="gate" class="story-chapter" data-chapter="gate" data-index="0" data-idx-fa="۰۱ / ۰۶" data-idx-en="01 / 06" data-title-fa="دروازه ملل · ورودی" data-title-en="Gate of All Nations">
+    <!-- CHAPTER 01: ENTRY — HERO -->
+    <section id="gate" class="story-chapter" data-chapter="gate" data-index="0">
       <div class="editorial-panel">
         <div class="panel-eyebrow">
-          <svg aria-hidden="true"><use href="#icon-gate"/></svg>
-          <span data-en="MONUMENT I · GATE OF ALL NATIONS" data-fa="بنای اول · دروازه ملل">بنای اول · دروازه ملل</span>
+          <svg aria-hidden="true"><use id="eyebrowIcon0" href="#icon-gate"/></svg>
+          <span id="eyebrowText0">بنای اول · دروازه ملل</span>
         </div>
 
         <div class="hero-identity">
@@ -169,9 +219,9 @@
         </div>
 
         <p class="editorial-lead"
-          data-en="Engineering clean, scalable backend architectures with Django, FastAPI, PostgreSQL and Docker — inspired by the timeless precision and geometry of ancient Persia."
-          data-fa="طراحی و ساخت معماری‌های بک‌اند تمیز و مقیاس‌پذیر با Django، FastAPI، PostgreSQL و Docker؛ با الهام از دقت هندسی و ماندگاری بناهای ایران باستان.">
-          طراحی و ساخت معماری‌های بک‌اند تمیز و مقیاس‌پذیر با Django، FastAPI، PostgreSQL و Docker؛ با الهام از دقت هندسی و ماندگاری بناهای ایران باستان.
+          data-en="Engineering clean, scalable backend architectures with Django, FastAPI, PostgreSQL and Docker — inspired by the timeless precision and geometry of Iranian architecture."
+          data-fa="طراحی و ساخت معماری‌های بک‌اند تمیز و مقیاس‌پذیر با Django، FastAPI، PostgreSQL و Docker؛ با الهام از دقت هندسی و ماندگاری معماری ایران.">
+          طراحی و ساخت معماری‌های بک‌اند تمیز و مقیاس‌پذیر با Django، FastAPI، PostgreSQL و Docker؛ با الهام از دقت هندسی و ماندگاری معماری ایران.
         </p>
 
         <div class="panel-actions">
@@ -179,7 +229,7 @@
             <span data-en="Download CV" data-fa="دانلود رزومه">دانلود رزومه</span>
           </a>
           <a href="#apadana" class="btn-gold-outline">
-            <span data-en="Enter Apadana" data-fa="ورود به آپادانا">ورود به آپادانا</span>
+            <span id="heroNextBtn">ورود به آپادانا</span>
           </a>
         </div>
 
@@ -195,18 +245,18 @@
       </div>
     </section>
 
-    <!-- CHAPTER 02: APADANA PALACE — ABOUT ME -->
-    <section id="apadana" class="story-chapter" data-chapter="apadana" data-index="1" data-idx-fa="۰۲ / ۰۶" data-idx-en="02 / 06" data-title-fa="کاخ آپادانا · درباره من" data-title-en="Apadana Palace · About">
+    <!-- CHAPTER 02: APADANA / COURTYARD — ABOUT ME -->
+    <section id="apadana" class="story-chapter" data-chapter="apadana" data-index="1">
       <div class="editorial-panel">
         <div class="panel-eyebrow">
-          <svg aria-hidden="true"><use href="#icon-column"/></svg>
-          <span data-en="MONUMENT II · APADANA PALACE" data-fa="بنای دوم · کاخ آپادانا">بنای دوم · کاخ آپادانا</span>
+          <svg aria-hidden="true"><use id="eyebrowIcon1" href="#icon-column"/></svg>
+          <span id="eyebrowText1">بنای دوم · کاخ آپادانا</span>
         </div>
         <h2 class="editorial-title" data-en="Foundations & Craft" data-fa="بنیان و رویکرد مهندسی">بنیان و رویکرد مهندسی</h2>
 
         <div class="plate-preview">
-          <img src="assets/materials/landmarks/persepolis.jpg" alt="تخت جمشید · کاخ آپادانا" loading="lazy" />
-          <span class="plate-label" data-en="Persepolis · Fars, Iran" data-fa="تخت جمشید · پارسه">تخت جمشید · پارسه</span>
+          <img id="plateImg1" src="assets/materials/landmarks/persepolis.jpg" alt="معماری ایران" loading="lazy" />
+          <span class="plate-label" id="plateLabel1">تخت جمشید · پارسه</span>
         </div>
 
         <p class="editorial-body"
@@ -242,18 +292,18 @@
       </div>
     </section>
 
-    <!-- CHAPTER 03: HALL OF A HUNDRED COLUMNS — TECH STACK -->
-    <section id="columns" class="story-chapter" data-chapter="columns" data-index="2" data-idx-fa="۰۳ / ۰۶" data-idx-en="03 / 06" data-title-fa="تالار صدستون · مهارت‌ها" data-title-en="Hundred Columns · Tech Stack">
+    <!-- CHAPTER 03: HUNDRED COLUMNS / OROSI HALL — TECH STACK -->
+    <section id="columns" class="story-chapter" data-chapter="columns" data-index="2">
       <div class="editorial-panel">
         <div class="panel-eyebrow">
-          <svg aria-hidden="true"><use href="#icon-orosi"/></svg>
-          <span data-en="MONUMENT III · HALL OF A HUNDRED COLUMNS" data-fa="بنای سوم · تالار صدستون">بنای سوم · تالار صدستون</span>
+          <svg aria-hidden="true"><use id="eyebrowIcon2" href="#icon-orosi"/></svg>
+          <span id="eyebrowText2">بنای سوم · تالار صدستون</span>
         </div>
         <h2 class="editorial-title" data-en="Technical Pillars" data-fa="ستون‌های فنی و تک استک">ستون‌های فنی و تک استک</h2>
 
         <div class="plate-preview">
-          <img src="assets/materials/tabatabaei-stained-glass.jpg" alt="نور و شیشه رنگی ایرانی" loading="lazy" />
-          <span class="plate-label" data-en="Persian Orosi Light & Tilework" data-fa="نورپردازی اُرُسی و هندسه ایرانی">نورپردازی اُرُسی و هندسه ایرانی</span>
+          <img id="plateImg2" src="assets/materials/tabatabaei-stained-glass.jpg" alt="نور و شیشه رنگی ایرانی" loading="lazy" />
+          <span class="plate-label" id="plateLabel2">نورپردازی اُرُسی و هندسه ایرانی</span>
         </div>
 
         <div class="stack-groups">
@@ -302,12 +352,12 @@
       </div>
     </section>
 
-    <!-- CHAPTER 04: TACHARA PALACE — EXPERIENCE -->
-    <section id="tachara" class="story-chapter" data-chapter="tachara" data-index="3" data-idx-fa="۰۴ / ۰۶" data-idx-en="04 / 06" data-title-fa="کاخ تچر · سوابق کاری" data-title-en="Tachara Palace · Experience">
+    <!-- CHAPTER 04: TACHARA / ARCADE — EXPERIENCE -->
+    <section id="tachara" class="story-chapter" data-chapter="tachara" data-index="3">
       <div class="editorial-panel">
         <div class="panel-eyebrow">
-          <svg aria-hidden="true"><use href="#icon-stairs"/></svg>
-          <span data-en="MONUMENT IV · TACHARA PROCESSIONS" data-fa="بنای چهارم · پلکان و کاخ تچر">بنای چهارم · پلکان و کاخ تچر</span>
+          <svg aria-hidden="true"><use id="eyebrowIcon3" href="#icon-stairs"/></svg>
+          <span id="eyebrowText3">بنای چهارم · پلکان و کاخ تچر</span>
         </div>
         <h2 class="editorial-title" data-en="Chronicle of Work" data-fa="مسیر حرفه‌ای و تجربه‌ها">مسیر حرفه‌ای و تجربه‌ها</h2>
 
@@ -338,18 +388,18 @@
         </div>
 
         <div class="plate-preview">
-          <img src="assets/materials/landmarks/si-o-se-pol.jpg" alt="سی‌وسه‌پل اصفهان" loading="lazy" />
-          <span class="plate-label" data-en="Si-o-se-pol · Isfahan, Iran" data-fa="سی‌وسه‌پل · اصفهان">سی‌وسه‌پل · اصفهان</span>
+          <img id="plateImg3" src="assets/materials/landmarks/si-o-se-pol.jpg" alt="معماری ایران" loading="lazy" />
+          <span class="plate-label" id="plateLabel3">سی‌وسه‌پل · اصفهان</span>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 05: ROYAL TREASURY — PROJECTS & REAL IRANIAN HERITAGE -->
-    <section id="treasury" class="story-chapter" data-chapter="treasury" data-index="4" data-idx-fa="۰۵ / ۰۶" data-idx-en="05 / 06" data-title-fa="خزانه شاهی · پروژه‌ها و آثار" data-title-en="Royal Treasury · Projects">
+    <!-- CHAPTER 05: ROYAL TREASURY / SHAHNESHIN — PROJECTS & HERITAGE -->
+    <section id="treasury" class="story-chapter" data-chapter="treasury" data-index="4">
       <div class="editorial-panel editorial-panel-wide">
         <div class="panel-eyebrow">
-          <svg aria-hidden="true"><use href="#icon-treasury"/></svg>
-          <span data-en="MONUMENT V · ROYAL TREASURY" data-fa="بنای پنجم · خزانه شاهی">بنای پنجم · خزانه شاهی</span>
+          <svg aria-hidden="true"><use id="eyebrowIcon4" href="#icon-treasury"/></svg>
+          <span id="eyebrowText4">بنای پنجم · خزانه شاهی</span>
         </div>
         <h2 class="editorial-title" data-en="Selected Works & Heritage" data-fa="پروژه‌های برگزیده و گنجینه ایران">پروژه‌های برگزیده و گنجینه ایران</h2>
 
@@ -430,12 +480,12 @@
       </div>
     </section>
 
-    <!-- CHAPTER 06: MOUNT RAHMAT TERRACE — CONTACT -->
-    <section id="terrace" class="story-chapter" data-chapter="terrace" data-index="5" data-idx-fa="۰۶ / ۰۶" data-idx-en="06 / 06" data-title-fa="صفه کوه رحمت · تماس" data-title-en="Rahmat Terrace · Contact">
+    <!-- CHAPTER 06: MOUNT RAHMAT TERRACE / BADGIR ROOFTOP — CONTACT -->
+    <section id="terrace" class="story-chapter" data-chapter="terrace" data-index="5">
       <div class="editorial-panel">
         <div class="panel-eyebrow">
-          <svg aria-hidden="true"><use href="#icon-terrace"/></svg>
-          <span data-en="MONUMENT VI · MOUNT RAHMAT TERRACE" data-fa="بنای ششم · صفه کوه رحمت در شب">بنای ششم · صفه کوه رحمت در شب</span>
+          <svg aria-hidden="true"><use id="eyebrowIcon5" href="#icon-terrace"/></svg>
+          <span id="eyebrowText5">بنای ششم · صفه کوه رحمت در شب</span>
         </div>
         <h2 class="editorial-title" data-en="Start a Conversation" data-fa="آغاز یک همکاری ماندگار">آغاز یک همکاری ماندگار</h2>
 
@@ -473,41 +523,41 @@
         </form>
 
         <p class="panel-footer"
-          data-en="© 2026 Seyed Ali Alhosseini · Persepolis Reimagined Portfolio"
-          data-fa="© ۱۴۰۵ سید علی الحسینی · پارسه دیجیتال با الهام از تخت جمشید و پالت persian-colors">
-          © ۱۴۰۵ سید علی الحسینی · پارسه دیجیتال با الهام از تخت جمشید و پالت persian-colors
+          data-en="© 2026 Seyed Ali Alhosseini · Persepolis & Persian House 3D Portfolio"
+          data-fa="© ۱۴۰۵ سید علی الحسینی · پورتفلیو سه‌بعدی پارسه و خانه ایرانی">
+          © ۱۴۰۵ سید علی الحسینی · پورتفلیو سه‌بعدی پارسه و خانه ایرانی
         </p>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Monument Map Bar (Getty Persepolis Reimagined Signature Navigation) -->
-  <nav class="monument-bar" aria-label="نقشه بناهای تخت جمشید">
+  <!-- Bottom Monument Map Bar (Dynamically switches between Persepolis & Persian House) -->
+  <nav class="monument-bar" aria-label="نقشه بناها">
     <div class="monument-progress-track"><span class="monument-progress-fill" id="monumentProgressFill"></span></div>
     <div class="monument-stops">
       <button class="monument-stop active" type="button" data-target="gate" data-index="0">
-        <svg aria-hidden="true"><use href="#icon-gate"/></svg>
-        <span data-en="Gate" data-fa="دروازه ملل">دروازه ملل</span>
+        <svg aria-hidden="true"><use id="navIcon0" href="#icon-gate"/></svg>
+        <span id="navLabel0">دروازه ملل</span>
       </button>
       <button class="monument-stop" type="button" data-target="apadana" data-index="1">
-        <svg aria-hidden="true"><use href="#icon-column"/></svg>
-        <span data-en="Apadana" data-fa="آپادانا">آپادانا</span>
+        <svg aria-hidden="true"><use id="navIcon1" href="#icon-column"/></svg>
+        <span id="navLabel1">آپادانا</span>
       </button>
       <button class="monument-stop" type="button" data-target="columns" data-index="2">
-        <svg aria-hidden="true"><use href="#icon-orosi"/></svg>
-        <span data-en="100 Columns" data-fa="صدستون">صدستون</span>
+        <svg aria-hidden="true"><use id="navIcon2" href="#icon-orosi"/></svg>
+        <span id="navLabel2">صدستون</span>
       </button>
       <button class="monument-stop" type="button" data-target="tachara" data-index="3">
-        <svg aria-hidden="true"><use href="#icon-stairs"/></svg>
-        <span data-en="Tachara" data-fa="کاخ تچر">کاخ تچر</span>
+        <svg aria-hidden="true"><use id="navIcon3" href="#icon-stairs"/></svg>
+        <span id="navLabel3">کاخ تچر</span>
       </button>
       <button class="monument-stop" type="button" data-target="treasury" data-index="4">
-        <svg aria-hidden="true"><use href="#icon-treasury"/></svg>
-        <span data-en="Treasury" data-fa="خزانه">خزانه</span>
+        <svg aria-hidden="true"><use id="navIcon4" href="#icon-treasury"/></svg>
+        <span id="navLabel4">خزانه</span>
       </button>
       <button class="monument-stop" type="button" data-target="terrace" data-index="5">
-        <svg aria-hidden="true"><use href="#icon-terrace"/></svg>
-        <span data-en="Terrace" data-fa="کوه رحمت">کوه رحمت</span>
+        <svg aria-hidden="true"><use id="navIcon5" href="#icon-terrace"/></svg>
+        <span id="navLabel5">کوه رحمت</span>
       </button>
     </div>
   </nav>
@@ -537,7 +587,7 @@
     </figure>
   </div>
 
-  <!-- Three.js CDN for Real-Time 3D Persepolis Architecture -->
+  <!-- Three.js CDN for Real-Time 3D Persepolis & Persian House Architecture -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="scene3d.js"></script>
   <script src="main.js"></script>

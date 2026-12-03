@@ -2,6 +2,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const html = document.documentElement;
   const body = document.body;
   const introCurtain = document.getElementById('introCurtain');
+  const introEmblemSvg = document.getElementById('introEmblemSvg');
+  const introTitleMain = document.getElementById('introTitleMain');
+  const introSub = document.getElementById('introSub');
+  const introCoords = document.getElementById('introCoords');
+  const brandSubtitle = document.getElementById('brandSubtitle');
+  const heroNextBtn = document.getElementById('heroNextBtn');
   const enterStoryBtn = document.getElementById('enterStoryBtn');
   const enterExploreBtn = document.getElementById('enterExploreBtn');
   const modeToggle = document.getElementById('modeToggle');
@@ -15,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const monumentProgressFill = document.getElementById('monumentProgressFill');
   const chapters = [...document.querySelectorAll('.story-chapter')];
   const monumentStops = [...document.querySelectorAll('.monument-stop')];
+  const worldCards = [...document.querySelectorAll('[data-select-world]')];
+  const worldPills = [...document.querySelectorAll('[data-switch-world]')];
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
 
@@ -35,6 +43,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const scene3d = window.PersepolisScene;
 
+  const worldMeta = {
+    persepolis: {
+      emblem: '#icon-wing',
+      coords: '29°56′04″N · 52°53′25″E — PARSA',
+      brandSub: 'PARSA · BACKEND DEV',
+      titleFa: 'پارسه دیجیتال · سید علی الحسینی',
+      titleEn: 'PERSEPOLIS · SEYED ALI',
+      subFa: 'از دروازه ملل عبور کنید و در یک سفر سه‌بعدی تعاملی میان مهندسی بک‌اند، معماری هخامنشی و هنر اصیل ایرانی قدم بزنید.',
+      subEn: 'Step through the Gate of All Nations into an interactive 3D journey across backend engineering, Achaemenid architecture, and Persian craft.',
+      heroNextFa: 'ورود به آپادانا',
+      heroNextEn: 'Enter Apadana',
+      plates: {
+        1: { src: 'assets/materials/landmarks/persepolis.jpg', fa: 'تخت جمشید · پارسه', en: 'Persepolis · Fars, Iran' },
+        2: { src: 'assets/materials/tabatabaei-stained-glass.jpg', fa: 'نورپردازی اُرُسی و هندسه ایرانی', en: 'Persian Orosi Light & Geometry' },
+        3: { src: 'assets/materials/landmarks/si-o-se-pol.jpg', fa: 'سی‌وسه‌پل · اصفهان', en: 'Si-o-se-pol · Isfahan, Iran' }
+      },
+      stops: [
+        { icon: '#icon-gate', navFa: 'دروازه ملل', navEn: 'Gate', hudFa: 'دروازه ملل · ورودی', hudEn: 'Gate of All Nations', eyeFa: 'بنای اول · دروازه ملل', eyeEn: 'MONUMENT I · GATE OF ALL NATIONS' },
+        { icon: '#icon-column', navFa: 'آپادانا', navEn: 'Apadana', hudFa: 'کاخ آپادانا · درباره من', hudEn: 'Apadana Palace · About', eyeFa: 'بنای دوم · کاخ آپادانا', eyeEn: 'MONUMENT II · APADANA PALACE' },
+        { icon: '#icon-orosi', navFa: 'صدستون', navEn: '100 Columns', hudFa: 'تالار صدستون · مهارت‌ها', hudEn: 'Hundred Columns · Stack', eyeFa: 'بنای سوم · تالار صدستون', eyeEn: 'MONUMENT III · HALL OF 100 COLUMNS' },
+        { icon: '#icon-stairs', navFa: 'کاخ تچر', navEn: 'Tachara', hudFa: 'کاخ تچر · سوابق کاری', hudEn: 'Tachara Palace · Experience', eyeFa: 'بنای چهارم · پلکان و کاخ تچر', eyeEn: 'MONUMENT IV · TACHARA PALACE' },
+        { icon: '#icon-treasury', navFa: 'خزانه', navEn: 'Treasury', hudFa: 'خزانه شاهی · پروژه‌ها', hudEn: 'Royal Treasury · Projects', eyeFa: 'بنای پنجم · خزانه شاهی', eyeEn: 'MONUMENT V · ROYAL TREASURY' },
+        { icon: '#icon-terrace', navFa: 'کوه رحمت', navEn: 'Terrace', hudFa: 'صفه کوه رحمت · تماس', hudEn: 'Rahmat Terrace · Contact', eyeFa: 'بنای ششم · صفه کوه رحمت در شب', eyeEn: 'MONUMENT VI · RAHMAT TERRACE' }
+      ]
+    },
+    house: {
+      emblem: '#icon-house',
+      coords: '33°59′18″N · 51°26′36″E — KASHAN & YAZD',
+      brandSub: 'PERSIAN HOUSE · BACKEND DEV',
+      titleFa: 'خانه ایرانی · سید علی الحسینی',
+      titleEn: 'PERSIAN HOUSE · SEYED ALI',
+      subFa: 'از سردر و هشتی وارد حیاط مرکزی و حوض فیروزه‌ای شوید و در تالار اُرُسی، شاه‌نشین و بام بادگیرها با مهندسی بک‌اند آشنا شوید.',
+      subEn: 'Enter through the Hashti portal into a 3D traditional Persian courtyard house — Howz, Orosi stained-glass hall, Shahneshin, and Yazd windcatchers.',
+      heroNextFa: 'ورود به حیاط و حوض',
+      heroNextEn: 'Enter the Courtyard',
+      plates: {
+        1: { src: 'assets/materials/tabatabaei-house.jpg', fa: 'حیاط خانه طباطبایی · کاشان', en: 'Tabatabaei Courtyard · Kashan' },
+        2: { src: 'assets/materials/tabatabaei-stained-glass.jpg', fa: 'پنجره اُرُسی و نورهای رنگی', en: 'Orosi Stained-Glass Hall' },
+        3: { src: 'assets/materials/iranian-tile.jpg', fa: 'کاشی‌کاری و دالان طاق‌نما', en: 'Persian Tilework & Arcade' }
+      },
+      stops: [
+        { icon: '#icon-house', navFa: 'سردر و هشتی', navEn: 'Hashti', hudFa: 'سردر و هشتی · ورودی', hudEn: 'Hashti Portal · Entry', eyeFa: 'فضای اول · سردر و هشتی', eyeEn: 'SPACE I · HASHTI PORTAL' },
+        { icon: '#icon-howz', navFa: 'حیاط و حوض', navEn: 'Courtyard', hudFa: 'حیاط و حوض · درباره من', hudEn: 'Courtyard & Howz · About', eyeFa: 'فضای دوم · حیاط مرکزی و حوض فیروزه‌ای', eyeEn: 'SPACE II · COURTYARD & HOWZ' },
+        { icon: '#icon-orosi', navFa: 'تالار اُرُسی', navEn: 'Orosi Hall', hudFa: 'تالار اُرُسی · مهارت‌ها', hudEn: 'Orosi Hall · Tech Stack', eyeFa: 'فضای سوم · تالار اُرُسی و قالی قم', eyeEn: 'SPACE III · OROSI STAINED-GLASS HALL' },
+        { icon: '#icon-stairs', navFa: 'دالان طاق‌نما', navEn: 'Arcade', hudFa: 'دالان طاق‌نما · سوابق کاری', hudEn: 'Pointed-Arch Arcade · Work', eyeFa: 'فضای چهارم · دالان و طاق‌نماها', eyeEn: 'SPACE IV · POINTED-ARCH ARCADE' },
+        { icon: '#icon-shamsa', navFa: 'شاه‌نشین', navEn: 'Shahneshin', hudFa: 'شاه‌نشین · پروژه‌ها', hudEn: 'Shahneshin · Projects', eyeFa: 'فضای پنجم · شاه‌نشین و طاقچه‌ها', eyeEn: 'SPACE V · SHAHNESHIN ALCOVES' },
+        { icon: '#icon-badgir', navFa: 'بام و بادگیر', navEn: 'Rooftop', hudFa: 'پشت‌بام و بادگیر · تماس', hudEn: 'Yazd Badgir Rooftop · Contact', eyeFa: 'فضای ششم · پشت‌بام و بادگیرهای یزد', eyeEn: 'SPACE VI · YAZD BADGIR ROOFTOP' }
+      ]
+    }
+  };
+
   const themes = [
     { id: 'lapis', name: 'Lapis Dusk', nameFa: 'لاجوردی' },
     { id: 'parchment', name: 'Parsa Sun', nameFa: 'آفتاب پارسه' },
@@ -42,7 +101,11 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'emerald', name: 'Emerald Night', nameFa: 'شب زمردی' }
   ];
 
+  const idxFa = ['۰۱ / ۰۶', '۰۲ / ۰۶', '۰۳ / ۰۶', '۰۴ / ۰۶', '۰۵ / ۰۶', '۰۶ / ۰۶'];
+  const idxEn = ['01 / 06', '02 / 06', '03 / 06', '04 / 06', '05 / 06', '06 / 06'];
+
   let currentLang = localStorage.getItem('portfolio-lang') || 'fa';
+  let currentWorld = localStorage.getItem('portfolio-world') === 'house' ? 'house' : 'persepolis';
   let currentThemeIndex = 0;
   let activeChapterIndex = 0;
   let isExploreMode = false;
@@ -54,7 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (idx !== -1) currentThemeIndex = idx;
   }
 
-  // Lock scroll briefly while intro curtain is open
   if (introCurtain) {
     body.classList.add('intro-locked');
   }
@@ -64,27 +126,82 @@ document.addEventListener('DOMContentLoaded', () => {
       introCurtain.classList.add('is-dismissed');
       body.classList.remove('intro-locked');
     }
-    if (startExplore) {
-      setMode(true);
-    }
+    if (startExplore) setMode(true);
   }
 
   if (enterStoryBtn) enterStoryBtn.addEventListener('click', () => dismissIntro(false));
   if (enterExploreBtn) enterExploreBtn.addEventListener('click', () => dismissIntro(true));
 
-  function updateHudChapter(chapterEl) {
-    if (!chapterEl) return;
-    if (hudIndex) {
-      hudIndex.textContent = currentLang === 'fa'
-        ? chapterEl.getAttribute('data-idx-fa')
-        : chapterEl.getAttribute('data-idx-en');
+  function updateWorldUI() {
+    const meta = worldMeta[currentWorld];
+    const isFa = currentLang === 'fa';
+
+    body.setAttribute('data-world', currentWorld);
+    if (brandSubtitle) brandSubtitle.textContent = meta.brandSub;
+    if (introCoords) introCoords.textContent = meta.coords;
+    if (introTitleMain) introTitleMain.textContent = isFa ? meta.titleFa : meta.titleEn;
+    if (introSub) introSub.textContent = isFa ? meta.subFa : meta.subEn;
+    if (heroNextBtn) heroNextBtn.textContent = isFa ? meta.heroNextFa : meta.heroNextEn;
+
+    if (introEmblemSvg) {
+      const useEl = introEmblemSvg.querySelector('use');
+      if (useEl) useEl.setAttribute('href', meta.emblem);
     }
-    if (hudMonument) {
-      hudMonument.textContent = currentLang === 'fa'
-        ? chapterEl.getAttribute('data-title-fa')
-        : chapterEl.getAttribute('data-title-en');
-    }
+
+    // Update world picker cards & top HUD pills
+    worldCards.forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-select-world') === currentWorld));
+    worldPills.forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-switch-world') === currentWorld));
+
+    // Update chapter eyebrows & bottom bar stops
+    meta.stops.forEach((stop, i) => {
+      const eyeIcon = document.getElementById(`eyebrowIcon${i}`);
+      const eyeText = document.getElementById(`eyebrowText${i}`);
+      const navIcon = document.getElementById(`navIcon${i}`);
+      const navLabel = document.getElementById(`navLabel${i}`);
+      if (eyeIcon) eyeIcon.setAttribute('href', stop.icon);
+      if (eyeText) eyeText.textContent = isFa ? stop.eyeFa : stop.eyeEn;
+      if (navIcon) navIcon.setAttribute('href', stop.icon);
+      if (navLabel) navLabel.textContent = isFa ? stop.navFa : stop.navEn;
+    });
+
+    // Update photographic plates
+    [1, 2, 3].forEach((num) => {
+      const plate = meta.plates[num];
+      const imgEl = document.getElementById(`plateImg${num}`);
+      const labelEl = document.getElementById(`plateLabel${num}`);
+      if (plate && imgEl) imgEl.src = plate.src;
+      if (plate && labelEl) labelEl.textContent = isFa ? plate.fa : plate.en;
+    });
+
+    updateHudChapter(activeChapterIndex);
   }
+
+  function updateHudChapter(index) {
+    const meta = worldMeta[currentWorld];
+    const stop = meta.stops[index] || meta.stops[0];
+    const isFa = currentLang === 'fa';
+    if (hudIndex) hudIndex.textContent = isFa ? idxFa[index] : idxEn[index];
+    if (hudMonument) hudMonument.textContent = isFa ? stop.hudFa : stop.hudEn;
+  }
+
+  function setWorld(worldId) {
+    currentWorld = worldId === 'house' ? 'house' : 'persepolis';
+    localStorage.setItem('portfolio-world', currentWorld);
+    if (scene3d && scene3d.setWorld) scene3d.setWorld(currentWorld, activeChapterIndex);
+    if (hotspotDrawer) {
+      hotspotDrawer.classList.remove('open');
+      hotspotDrawer.setAttribute('aria-hidden', 'true');
+    }
+    updateWorldUI();
+  }
+
+  worldCards.forEach((btn) => {
+    btn.addEventListener('click', () => setWorld(btn.getAttribute('data-select-world')));
+  });
+
+  worldPills.forEach((btn) => {
+    btn.addEventListener('click', () => setWorld(btn.getAttribute('data-switch-world')));
+  });
 
   function applyTheme(index) {
     const theme = themes[index];
@@ -142,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (langLabel) langLabel.textContent = 'FA';
     }
 
-    updateHudChapter(chapters[activeChapterIndex]);
+    updateWorldUI();
     setMode(isExploreMode);
     if (scene3d && scene3d.updateHotspotLanguage) {
       scene3d.updateHotspotLanguage(lang);
@@ -150,6 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   applyTheme(currentThemeIndex);
+  setWorld(currentWorld);
   setLanguage(currentLang);
 
   if (themeToggle) {
@@ -181,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isExploreMode) {
         if (scene3d && scene3d.flyToChapter) scene3d.flyToChapter(idx);
         monumentStops.forEach((s, i) => s.classList.toggle('active', i === idx));
-        updateHudChapter(chapters[idx]);
+        updateHudChapter(idx);
       } else {
         const section = document.getElementById(targetId);
         if (section) section.scrollIntoView({ behavior: 'smooth' });
@@ -293,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
         activeChapterIndex = currentIdx;
         const activeEl = chapters[currentIdx];
         body.setAttribute('data-chapter', activeEl.getAttribute('data-chapter') || 'gate');
-        updateHudChapter(activeEl);
+        updateHudChapter(currentIdx);
         monumentStops.forEach((stop, i) => stop.classList.toggle('active', i === currentIdx));
       }
     }
